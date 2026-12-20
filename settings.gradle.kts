@@ -22,6 +22,9 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "SOPKATHON_ANDROID2"
-include(":app")
+rootProject.name = "Bukku"
+enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
+
+include(":shared")
+include(":androidApp")
  

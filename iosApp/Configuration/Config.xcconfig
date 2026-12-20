@@ -1,0 +1,12 @@
+TEAM_ID=
+
+PRODUCT_NAME=Bukku
+PRODUCT_BUNDLE_IDENTIFIER=com.bukkubukku
+INFOPLIST_KEY_CFBundleDisplayName=부꾸부꾸
+INFOPLIST_KEY_LSApplicationCategoryType=public.app-category.social-networking
+
+INFOPLIST_KEY_ITSAppUsesNonExemptEncryption=NO
+INFOPLIST_KEY_UIUserInterfaceStyle=Light
+
+CURRENT_PROJECT_VERSION=1
+MARKETING_VERSION=1.0

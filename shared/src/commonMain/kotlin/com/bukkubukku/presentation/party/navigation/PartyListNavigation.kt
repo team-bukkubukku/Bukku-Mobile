@@ -1,0 +1,30 @@
+package com.bukkubukku.presentation.party.navigation
+
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavController
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavOptions
+import androidx.navigation.compose.composable
+import com.bukkubukku.presentation.main.navigation.Route
+import com.bukkubukku.presentation.party.PartyListRoute
+import kotlinx.serialization.Serializable
+
+// J01 내 파티 목록 (하단 탭)
+@Serializable
+data object PartyList : Route
+
+fun NavController.navigateToPartyList(navOptions: NavOptions? = null) {
+    navigate(PartyList, navOptions)
+}
+
+fun NavGraphBuilder.partyListNavGraph(
+    paddingValues: PaddingValues,
+) {
+    composable<PartyList> {
+        PartyListRoute(
+            modifier = Modifier.padding(paddingValues),
+        )
+    }
+}

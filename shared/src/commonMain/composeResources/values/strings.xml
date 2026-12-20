@@ -1,0 +1,6 @@
+<resources>
+    <!-- 하단 탭 -->
+    <string name="tab_party_list">파티 목록</string>
+    <string name="tab_home">홈</string>
+    <string name="tab_my_minihome">내 드레스룸</string>
+</resources>

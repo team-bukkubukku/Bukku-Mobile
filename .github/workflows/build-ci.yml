@@ -1,0 +1,123 @@
+name: 빌드 검사
+
+on:
+  pull_request:
+  push:
+    branches: [develop]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    name: 검사할 플랫폼 판별
+    runs-on: ubuntu-latest
+    outputs:
+      android: ${{ steps.filter.outputs.android }}
+      ios: ${{ steps.filter.outputs.ios }}
+    steps:
+      - name: 코드 받기
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - name: 바뀐 파일로 Android, iOS 검사 여부 결정
+        id: filter
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" != "pull_request" ]; then
+            echo "android=true" >> "$GITHUB_OUTPUT"
+            echo "ios=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          changed=$(git -c core.quotePath=false diff --no-renames --name-only HEAD^1 HEAD)
+          common='shared/|gradle/|gradlew|build\.gradle\.kts|settings\.gradle\.kts|gradle\.properties|\.github/workflows/build-ci\.yml'
+          if echo "$changed" | grep -qE "^(androidApp/|$common)"; then
+            echo "android=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "android=false" >> "$GITHUB_OUTPUT"
+          fi
+          if echo "$changed" | grep -qE "^(iosApp/|$common)"; then
+            echo "ios=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ios=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  android:
+    name: Android 빌드, 테스트
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: 코드 받기
+        uses: actions/checkout@v7
+
+      - name: JDK 21 설치
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Gradle 캐시 설정
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+
+      - name: 가짜 base.url로 local.properties 생성
+        run: echo 'base.url=https://ci.example.invalid/' > local.properties
+
+      - name: 디버그 APK 빌드
+        run: ./gradlew :androidApp:assembleDebug --stacktrace
+
+      - name: shared 테스트 실행 (Android)
+        run: ./gradlew :shared:testAndroidHostTest --stacktrace
+
+  ios:
+    name: iOS 빌드, 테스트
+    needs: changes
+    if: needs.changes.outputs.ios == 'true'
+    runs-on: macos-latest
+    steps:
+      - name: 코드 받기
+        uses: actions/checkout@v7
+
+      - name: JDK 21 설치
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Gradle 캐시 설정
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+
+      - name: Kotlin/Native 툴체인 캐시
+        uses: actions/cache@v6
+        with:
+          path: ~/.konan
+          key: ${{ runner.os }}-${{ runner.arch }}-konan-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: ${{ runner.os }}-${{ runner.arch }}-konan-
+
+      - name: 가짜 base.url로 local.properties 생성
+        run: echo 'base.url=https://ci.example.invalid/' > local.properties
+
+      - name: shared 테스트 실행 (iOS 시뮬레이터)
+        run: ./gradlew :shared:iosSimulatorArm64Test --stacktrace
+
+      - name: iosApp 서명 없이 빌드
+        run: |
+          xcodebuild build \
+            -project iosApp/iosApp.xcodeproj \
+            -scheme iosApp \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -quiet \
+            ARCHS=arm64 \
+            CODE_SIGNING_ALLOWED=NO

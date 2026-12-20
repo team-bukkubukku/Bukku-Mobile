@@ -4,19 +4,20 @@
 
 | Step | File | Add |
 | --- | --- | --- |
-| 1 | `presentation/<screen>/` | `XxxContract.kt`, `XxxScreen.kt`, `XxxViewModel.kt` + `component/` (copy `feed`) |
-| 2 | `MainRoute.kt` | `@Serializable data object Xxx : Route` (with args: `data class Xxx(val id: Long) : Route`) |
-| 3 | `MainNavigator.kt` | `fun NavController.navigateToXxx() { navigate(Xxx) }` |
-| 4 | `MainNavHost.kt` | `composable<Xxx> { XxxRoute(...) }` |
-| 5 | Route of the screen that opens it | `navigateToXxx: () -> Unit` parameter |
+| 1 | `presentation/<screen>/` | `XxxContract.kt`, `XxxScreen.kt`, `XxxViewModel.kt` + `component/` (templates below) |
+| 2 | `presentation/<screen>/navigation/XxxNavigation.kt` | `@Serializable data object Xxx : Route` (with args: `data class Xxx(val id: Long) : Route`), `NavController.navigateToXxx()`, `NavGraphBuilder.xxxNavGraph()` |
+| 3 | `MainNavHost.kt` | One line: `xxxNavGraph(...)` |
+| 4 | Route of the screen that opens it | `navigateToXxx: () -> Unit` parameter, connected in `MainNavHost` |
+| 5 | `XxxViewModel.kt` | `@Inject @ViewModelKey @ContributesIntoMap(AppScope::class)` on the class |
 
 | File | Holds |
 | --- | --- |
 | `XxxContract.kt` | `XxxUiState` (+ `dummy`), `XxxUiEffect` |
 | `XxxScreen.kt` | `XxxRoute` + `XxxScreen` + Preview |
-| `XxxViewModel.kt` | State, effects, API calls |
+| `XxxViewModel.kt` | State, effects, repository calls |
 | `component/` | Composables used only in this screen |
 | `model/` | UI models used only in this screen (`XxxUiModel`) |
+| `navigation/` | `XxxNavigation.kt`: route, `navigateToXxx()`, `xxxNavGraph()` |
 
 ## Contract
 
@@ -34,17 +35,22 @@ data class XxxUiState(
     }
 }
 
-// 한 번만 일어나는 일 (화면 이동, 토스트). 없는 화면은 만들지 않음
+// 한 번만 일어나는 일 (화면 이동, 스낵바). 없는 화면은 만들지 않음
 sealed interface XxxUiEffect {
     data class NavigateToDetail(val id: Long) : XxxUiEffect
-    data object ShowErrorToast : XxxUiEffect
 }
 ```
 
 ## ViewModel
 
 ```kotlin
-class XxxViewModel : ViewModel() {
+// 생성자 인자는 Metro가 빌드 때 채움
+@Inject
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+class XxxViewModel(
+    private val xxxRepository: XxxRepository,
+) : ViewModel() {
     private val _uiState = MutableStateFlow(XxxUiState())
     val uiState: StateFlow<XxxUiState> = _uiState.asStateFlow()
 
@@ -73,16 +79,14 @@ API calls: [network](network.md)
 fun XxxRoute(
     navigateToDetail: (Long) -> Unit, // 화면 이동은 NavHost에서 받은 람다로
     modifier: Modifier = Modifier,
-    viewModel: XxxViewModel = viewModel(),
+    viewModel: XxxViewModel = metroViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val context = LocalContext.current
 
     LaunchedEffect(Unit) {
         viewModel.uiEffect.collect { effect ->
             when (effect) {
                 is XxxUiEffect.NavigateToDetail -> navigateToDetail(effect.id)
-                XxxUiEffect.ShowErrorToast -> context.toast("다시 시도해주세요")
             }
         }
     }
@@ -109,7 +113,7 @@ private fun XxxScreen(
 @ScreenPreview
 @Composable
 private fun XxxScreenPreview() {
-    SopkathonTheme {
+    BukkuTheme {
         XxxScreen(
             uiState = XxxUiState.dummy,
             onItemClick = {},
@@ -119,37 +123,80 @@ private fun XxxScreenPreview() {
 }
 ```
 
-## NavHost
+## Navigation
+
+Each screen owns its route in `navigation/XxxNavigation.kt` (see `party/navigation/PartyListNavigation.kt`). `MainNavHost` only calls `xxxNavGraph()` and connects the lambdas.
 
 ```kotlin
-composable<Xxx> {
-    XxxRoute(
-        navigateToDetail = { id -> navigator.navController.navigateToDetail(id) },
-        modifier = Modifier.padding(paddingValues),
-    )
+// presentation/xxx/navigation/XxxNavigation.kt
+@Serializable
+data object Xxx : Route
+
+fun NavController.navigateToXxx(navOptions: NavOptions? = null) {
+    navigate(Xxx, navOptions)
+}
+
+fun NavGraphBuilder.xxxNavGraph(
+    paddingValues: PaddingValues,
+    navigateToDetail: (Long) -> Unit,
+) {
+    composable<Xxx> {
+        XxxRoute(
+            navigateToDetail = navigateToDetail,
+            modifier = Modifier.padding(paddingValues),
+        )
+    }
 }
 
 // 인자 있는 화면: Route가 id를 받고, 화면에서 불러옴
-composable<Detail> { backStackEntry ->
-    val detail = backStackEntry.toRoute<Detail>()
-    DetailRoute(
-        id = detail.id,
-        navigateUp = navigator.navController::navigateUp,
-        modifier = Modifier.padding(paddingValues),
-    )
+@Serializable
+data class Detail(val id: Long) : Route
+
+fun NavController.navigateToDetail(id: Long) {
+    navigate(Detail(id))
+}
+
+fun NavGraphBuilder.detailNavGraph(
+    paddingValues: PaddingValues,
+    navigateUp: () -> Unit,
+) {
+    composable<Detail> { backStackEntry ->
+        val detail = backStackEntry.toRoute<Detail>()
+        DetailRoute(
+            id = detail.id,
+            navigateUp = navigateUp,
+            modifier = Modifier.padding(paddingValues),
+        )
+    }
 }
 
 // DetailRoute 안
 LaunchedEffect(id) { viewModel.getDetail(id) }
 ```
 
+```kotlin
+// MainNavHost
+xxxNavGraph(
+    paddingValues = paddingValues,
+    navigateToDetail = { id -> navigator.navController.navigateToDetail(id) },
+)
+detailNavGraph(
+    paddingValues = paddingValues,
+    navigateUp = navigator.navController::navigateUp,
+)
+```
+
+A bottom tab also needs an entry in `MainTab` and a branch in `MainNavigator.navigateToTab`.
+
 ## Don't / Do
 
 | Don't | Do |
 | --- | --- |
 | `navController` inside a Screen | `navigateToXxx` lambdas on the Route |
-| ViewModel inside `XxxScreen` | ViewModel only in `XxxRoute` |
-| Toast or navigation flag in UiState | `XxxUiEffect` |
+| ViewModel inside `XxxScreen` | ViewModel only in `XxxRoute` (`metroViewModel()`) |
+| `XxxViewModel()` called directly | Annotate it (step 5), get it with `metroViewModel()` |
+| Snackbar or navigation flag in UiState | `XxxUiEffect` |
 | `MutableSharedFlow` for effects | `Channel(Channel.BUFFERED).receiveAsFlow()` |
 | Dialog visibility as an effect | `isXxxDialogVisible` in UiState |
 | DTO in UiState | UI model in `model/` ([network](network.md)) |
+| `composable<Xxx> { }` written in `MainNavHost` | `xxxNavGraph()` in the screen's `navigation/` |

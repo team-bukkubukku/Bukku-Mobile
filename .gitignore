@@ -29,3 +29,9 @@ CLAUDE.local.md
 
 # Logs
 *.log
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+iosApp/build/
