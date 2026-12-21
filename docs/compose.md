@@ -83,7 +83,8 @@ Files go in `shared/src/commonMain/composeResources/`. Access them through `Res`
 | --- | --- | --- |
 | String | `values/strings.xml` | `stringResource(Res.string.xxx)` |
 | Icon | `drawable/*.xml` | Vector XML. `painterResource(Res.drawable.xxx)`. `vectorResource()` only where an `ImageVector` is required. One file per shape: other sizes use the same file. Check the icon color in Figma and set it with `Icon(painter, contentDescription, tint = ...)`. Multi-color icons (`ic_login_google_18`, `ic_dressup_plus_40`, `ic_profilecreate_step_done_20`, `ic_setting_warning_40`) use `Image`, not `tint` |
-| Bitmap | `drawable/*.webp` | `painterResource(Res.drawable.xxx)` with `Modifier.size()`. Without a size it is drawn at its pixel size (`ic_xp_home_32.webp` is 128 px for 32 dp) |
+| Bitmap icon | `drawable-xhdpi/`, `drawable-xxhdpi/`, `drawable-xxxhdpi/` | `*.webp` with the same name in each folder, exported from Figma at 2x, 3x and 4x. `painterResource(Res.drawable.xxx)` with `Modifier.size()`. The folder is picked by screen density, and on densities in between (2.625x) the file is drawn at its pixel size |
+| Bitmap image | `drawable/*.webp` | `painterResource(Res.drawable.xxx)` with `Modifier.size()`. Without a size it is drawn at its pixel size (`img_withdraw_memo.webp` is 208 px for 52 dp) |
 | Font | `font/` | `Font(Res.font.xxx)` (only inside a Composable, see `Type.kt`) |
 
 ## Preview
