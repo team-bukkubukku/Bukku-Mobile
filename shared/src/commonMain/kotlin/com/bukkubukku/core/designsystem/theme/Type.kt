@@ -3,7 +3,6 @@ package com.bukkubukku.core.designsystem.theme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
@@ -19,6 +18,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.bukkubukku.core.designsystem.component.BukkuText
 import com.bukkubukku.resources.Res
 import com.bukkubukku.resources.galmuri11_bold
 import com.bukkubukku.resources.galmuri11_regular
@@ -236,6 +236,11 @@ private fun BukkuTypographyPreview() {
             Triple("titleAction", typography.titleAction, "파티 만들기"),
             Triple("textBodyStrong", typography.textBodyStrong, "카카오톡으로 초대하기"),
             Triple("textBody", typography.textBody, "친구가 골라준 오늘 코디~"),
+            Triple(
+                "textBody 줄바꿈",
+                typography.textBody,
+                "파티 친구는 서로의 캐릭터에 옷을 입혀줄 수 있어요. 남긴 코디와 방명록은 같은 파티 친구에게만 보여요.",
+            ),
             Triple("textLabelStrong", typography.textLabelStrong, "진행 중 2"),
             Triple("textLabel", typography.textLabel, "(필수) 서비스 이용약관"),
             Triple("textCaption", typography.textCaption, "코디 도착 소식만 보내용"),
@@ -252,12 +257,12 @@ private fun BukkuTypographyPreview() {
         ) {
             samples.forEach { (name, style, text) ->
                 Column {
-                    Text(
+                    BukkuText(
                         text = name,
                         style = typography.textCaption,
                         color = BukkuTheme.colors.textSecondary,
                     )
-                    Text(
+                    BukkuText(
                         text = text,
                         style = style,
                         color = BukkuTheme.colors.textPrimary,
