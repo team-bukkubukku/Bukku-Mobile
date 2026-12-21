@@ -20,9 +20,9 @@ import androidx.compose.ui.unit.sp
 import com.bukkubukku.resources.Res
 import com.bukkubukku.resources.galmuri11_bold
 import com.bukkubukku.resources.galmuri11_regular
-import com.bukkubukku.resources.roboto_bold
-import com.bukkubukku.resources.roboto_medium
-import com.bukkubukku.resources.roboto_regular
+import com.bukkubukku.resources.pretendard_bold
+import com.bukkubukku.resources.pretendard_medium
+import com.bukkubukku.resources.pretendard_regular
 import org.jetbrains.compose.resources.Font
 
 @Immutable
@@ -76,13 +76,13 @@ internal fun rememberBukkuTypography(): BukkuTypography {
         Font(Res.font.galmuri11_regular, FontWeight.Normal),
         Font(Res.font.galmuri11_bold, FontWeight.Bold),
     )
-    val roboto = FontFamily(
-        Font(Res.font.roboto_regular, FontWeight.Normal),
-        Font(Res.font.roboto_medium, FontWeight.Medium),
-        Font(Res.font.roboto_bold, FontWeight.Bold),
+    val pretendard = FontFamily(
+        Font(Res.font.pretendard_regular, FontWeight.Normal),
+        Font(Res.font.pretendard_medium, FontWeight.Medium),
+        Font(Res.font.pretendard_bold, FontWeight.Bold),
     )
 
-    return remember(galmuri11, roboto) {
+    return remember(galmuri11, pretendard) {
         BukkuTypography(
             titleHero = bukkuTextStyle(
                 fontFamily = galmuri11,
@@ -125,63 +125,63 @@ internal fun rememberBukkuTypography(): BukkuTypography {
                 fontLineGapEm = GALMURI11_LINE_GAP_EM,
             ),
             textBodyStrong = bukkuTextStyle(
-                fontFamily = roboto,
+                fontFamily = pretendard,
                 fontWeight = FontWeight.Bold,
                 fontSize = 16.sp,
                 lineHeight = 1.5.em,
                 letterSpacing = (-0.03).em,
             ),
             textBody = bukkuTextStyle(
-                fontFamily = roboto,
+                fontFamily = pretendard,
                 fontWeight = FontWeight.Normal,
                 fontSize = 16.sp,
                 lineHeight = 1.5.em,
                 letterSpacing = (-0.03).em,
             ),
             textLabelStrong = bukkuTextStyle(
-                fontFamily = roboto,
+                fontFamily = pretendard,
                 fontWeight = FontWeight.Bold,
                 fontSize = 14.sp,
                 lineHeight = 20.sp,
                 letterSpacing = (-0.03).em,
             ),
             textLabel = bukkuTextStyle(
-                fontFamily = roboto,
+                fontFamily = pretendard,
                 fontWeight = FontWeight.Medium,
                 fontSize = 14.sp,
                 lineHeight = 20.sp,
                 letterSpacing = (-0.03).em,
             ),
             textCaption = bukkuTextStyle(
-                fontFamily = roboto,
+                fontFamily = pretendard,
                 fontWeight = FontWeight.Normal,
                 fontSize = 14.sp,
                 lineHeight = 20.sp,
                 letterSpacing = (-0.03).em,
             ),
             numberTag = bukkuTextStyle(
-                fontFamily = roboto,
+                fontFamily = pretendard,
                 fontWeight = FontWeight.Medium,
                 fontSize = 14.sp,
                 lineHeight = 20.sp,
                 letterSpacing = (-0.03).em,
             ),
             numberDisplay = bukkuTextStyle(
-                fontFamily = roboto,
+                fontFamily = pretendard,
                 fontWeight = FontWeight.Bold,
                 fontSize = 28.sp,
                 lineHeight = 1.5.em,
                 letterSpacing = (-0.03).em,
             ),
             textEnSmall = bukkuTextStyle(
-                fontFamily = roboto,
+                fontFamily = pretendard,
                 fontWeight = FontWeight.Medium,
                 fontSize = 16.sp,
                 lineHeight = 1.5.em,
                 letterSpacing = (-0.01).em,
             ),
             textHeading = bukkuTextStyle(
-                fontFamily = roboto,
+                fontFamily = pretendard,
                 fontWeight = FontWeight.Bold,
                 fontSize = 20.sp,
                 lineHeight = 1.5.em,
