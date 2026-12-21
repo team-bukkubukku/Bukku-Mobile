@@ -50,7 +50,7 @@ fun PostCard(
 - Screen background: `gradientScreen` is behind every screen. Dress-up screens use `gradientScreenDressUp`.
 - Fonts: titles Galmuri11, body Pretendard.
 - Text: `BukkuText`, not `Text`. It keeps Korean words together on iOS and Android 12 and lower too.
-- No `\n` to make text wrap. Keep it only where Figma starts a new sentence or breaks on purpose, and check the line fits in the 360 preview.
+- No `\n` inside a sentence. Keep it only between sentences that Figma puts on separate lines, and check the text in the 360 preview.
 - Letter spacing `-3%` is `(-0.03).em`. Line height `150%` is `1.5.em`, `20px` is `20.sp`.
 - Galmuri11 styles pass `fontLineGapEm` so the iOS line height matches.
 - Button: `dropShadow`, then `background`, then `innerShadow`.
