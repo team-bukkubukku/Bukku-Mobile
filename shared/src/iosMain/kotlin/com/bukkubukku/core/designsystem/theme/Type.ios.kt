@@ -1,5 +1,6 @@
 package com.bukkubukku.core.designsystem.theme
 
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -13,3 +14,5 @@ internal actual fun platformLineHeight(
 } else {
     (lineHeight.value - fontLineGapEm).em
 }
+
+internal actual val platformLineBreak: LineBreak = LineBreak.Unspecified

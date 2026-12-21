@@ -11,6 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.TextUnit
@@ -54,6 +56,8 @@ internal expect fun platformLineHeight(
     fontLineGapEm: Float,
 ): TextUnit
 
+internal expect val platformLineBreak: LineBreak
+
 private fun bukkuTextStyle(
     fontFamily: FontFamily,
     fontWeight: FontWeight,
@@ -71,6 +75,8 @@ private fun bukkuTextStyle(
         alignment = LineHeightStyle.Alignment.Center,
         trim = LineHeightStyle.Trim.None,
     ),
+    lineBreak = platformLineBreak,
+    localeList = LocaleList("ko-KR"),
 )
 
 @Composable
