@@ -30,10 +30,10 @@ fun MainBottomBar(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .background(BukkuTheme.colors.white)
+            .background(BukkuTheme.colors.bgWindow)
             .navigationBarsPadding(),
     ) {
-        HorizontalDivider(color = BukkuTheme.colors.coolGray100)
+        HorizontalDivider(color = BukkuTheme.colors.lineSoft)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -50,8 +50,8 @@ fun MainBottomBar(
                 ) {
                     Text(
                         text = stringResource(tab.label),
-                        style = if (isSelected) BukkuTheme.typography.tab else BukkuTheme.typography.bodySmall,
-                        color = if (isSelected) BukkuTheme.colors.coolGray950 else BukkuTheme.colors.coolGray400,
+                        style = if (isSelected) BukkuTheme.typography.textLabelStrong else BukkuTheme.typography.textCaption,
+                        color = if (isSelected) BukkuTheme.colors.textPrimary else BukkuTheme.colors.textSecondary,
                         maxLines = 1,
                     )
                     if (isSelected) {
@@ -61,7 +61,7 @@ fun MainBottomBar(
                                 .padding(horizontal = 16.dp)
                                 .fillMaxWidth()
                                 .height(3.dp)
-                                .background(BukkuTheme.colors.coolGray950),
+                                .background(BukkuTheme.colors.textPrimary),
                         )
                     }
                 }

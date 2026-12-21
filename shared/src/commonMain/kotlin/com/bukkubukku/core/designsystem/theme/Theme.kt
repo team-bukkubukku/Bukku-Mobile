@@ -8,6 +8,7 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 
 private val LocalBukkuColors = staticCompositionLocalOf { defaultBukkuColors }
+private val LocalBukkuShadows = staticCompositionLocalOf { defaultBukkuShadows }
 private val LocalBukkuTypography = staticCompositionLocalOf<BukkuTypography> {
     error("BukkuTheme 안에서만 사용 가능")
 }
@@ -17,6 +18,11 @@ object BukkuTheme {
         @Composable
         @ReadOnlyComposable
         get() = LocalBukkuColors.current
+
+    val shadows: BukkuShadows
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalBukkuShadows.current
 
     val typography: BukkuTypography
         @Composable
@@ -30,12 +36,13 @@ fun BukkuTheme(
 ) {
     CompositionLocalProvider(
         LocalBukkuColors provides defaultBukkuColors,
+        LocalBukkuShadows provides defaultBukkuShadows,
         LocalBukkuTypography provides rememberBukkuTypography(),
     ) {
         MaterialTheme(
             colorScheme = lightColorScheme(
-                background = defaultBukkuColors.white,
-                surface = defaultBukkuColors.white,
+                background = defaultBukkuColors.bgWindow,
+                surface = defaultBukkuColors.bgWindow,
             ),
             content = content,
         )

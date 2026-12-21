@@ -19,8 +19,8 @@ fun HomeRoute(
     ) {
         Text(
             text = "파티 홈",
-            style = BukkuTheme.typography.screenTitle,
-            color = BukkuTheme.colors.coolGray950,
+            style = BukkuTheme.typography.titlePage,
+            color = BukkuTheme.colors.textPrimary,
         )
     }
 }

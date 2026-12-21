@@ -1,7 +1,9 @@
 package com.bukkubukku
 
+import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
 import coil3.ImageLoader
 import coil3.compose.setSingletonImageLoaderFactory
 import coil3.network.ktor3.KtorNetworkFetcherFactory
@@ -25,6 +27,7 @@ fun App(appGraph: AppGraph) {
         BukkuTheme {
             MainScreen(
                 navigator = rememberMainNavigator(),
+                modifier = Modifier.background(BukkuTheme.colors.gradientScreen),
             )
         }
     }
