@@ -32,7 +32,20 @@ metro = "1.6.1"
 # 이미지 (Coil)
 coil = "3.7.0"
 
+# Android 이미지 처리
+subjectSegmentation = "16.0.0-beta1"
+faceDetection = "16.1.7"
+exifInterface = "1.4.2"
+playServicesBase = "18.5.0"
+androidx-core = "1.18.0"
+
 [libraries]
+mlkit-subject-segmentation = { module = "com.google.android.gms:play-services-mlkit-subject-segmentation", version.ref = "subjectSegmentation" }
+mlkit-face-detection = { module = "com.google.mlkit:face-detection", version.ref = "faceDetection" }
+androidx-exifinterface = { module = "androidx.exifinterface:exifinterface", version.ref = "exifInterface" }
+google-play-services-base = { module = "com.google.android.gms:play-services-base", version.ref = "playServicesBase" }
+androidx-core = { module = "androidx.core:core", version.ref = "androidx-core" }
+
 # Compose Multiplatform
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeMultiplatform" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeMultiplatform" }

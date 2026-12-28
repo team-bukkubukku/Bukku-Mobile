@@ -95,6 +95,11 @@ kotlin {
         }
         androidMain.dependencies {
             implementation(libs.ktor.client.okhttp)
+            implementation(libs.mlkit.subject.segmentation)
+            implementation(libs.mlkit.face.detection)
+            implementation(libs.google.play.services.base)
+            implementation(libs.androidx.exifinterface)
+            implementation(libs.androidx.core)
         }
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)
