@@ -31,8 +31,11 @@ android {
         applicationId = "com.bukkubukku"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = AppVersion.codeOf(
+            name = libs.versions.android.versionName.get(),
+            build = libs.versions.android.versionBuild.get().toInt(),
+        )
+        versionName = libs.versions.android.versionName.get()
     }
 
     signingConfigs {

@@ -36,7 +36,7 @@ jobs:
             exit 0
           fi
           changed=$(git -c core.quotePath=false diff --no-renames --name-only HEAD^1 HEAD)
-          common='shared/|gradle/|gradlew|build\.gradle\.kts|settings\.gradle\.kts|gradle\.properties|\.github/workflows/build-ci\.yml'
+          common='shared/|buildSrc/|gradle/|gradlew|build\.gradle\.kts|settings\.gradle\.kts|gradle\.properties|\.github/workflows/build-ci\.yml'
           if echo "$changed" | grep -qE "^(androidApp/|$common)"; then
             echo "android=true" >> "$GITHUB_OUTPUT"
           else
