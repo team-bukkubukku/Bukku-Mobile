@@ -65,6 +65,9 @@ fun PostCard(
 | Status / navigation bar padding | Already applied: `MainNavHost` passes Scaffold `paddingValues` (with the bottom bar height). Don't add `statusBarsPadding()`, `navigationBarsPadding()`, `systemBarsPadding()` in screens or in `ModalBottomSheet` content (the sheet pads its content) |
 | System bar icon color | Android: set once in `MainActivity` `enableEdgeToEdge()` (dark icons, transparent bars). Don't change it in screens |
 | Screen background other than `gradientScreen` | In `xxxNavGraph()`, `Modifier.background(color).padding(paddingValues)` so the color fills behind the system bars |
+| Toast | `MainScreen` draws it. In `XxxRoute`, get `LocalBukkuToastState.current` and, for a `ShowXxxToast` effect, call `show(message, type)`. It stays for 2 seconds, also when you navigate right after. A new toast replaces the one on screen. Showing the same toast again keeps it and restarts the 2 seconds |
+| Toast position | Put `Modifier.bukkuToastAnchor()` on the bottom button or sheet, before its `padding`. The toast shows 16dp above it. With several anchors it uses the highest one, with none the bottom of the screen. Don't use it in `ModalBottomSheet` or a dialog, the toast is drawn behind them |
+| Toast type | `BukkuToastType.Check` for Figma `toast_message` (check icon), `BukkuToastType.Plain` for Figma `toast` (text only). Use the one on the Figma screen |
 
 ### Not ported yet
 
@@ -81,7 +84,6 @@ From the Sopkathon Android app. Port the function first, then move the row up.
 | Sticker selection | `onDeleteClick = { key -> }` adds the delete button on the selected sticker, `selectionAction = { key -> }` puts content under it (above it when there is no room in the canvas). Both are drawn outside the canvas and not captured, so don't clip the parent (`clipToBounds`, `verticalScroll`). Wrap stickers from a list in `key(item.key) { Sticker(...) }` |
 | Image in a sticker | `AsyncImage(model = ImageRequest.Builder(context).data(uri).size(Size.ORIGINAL).build(), ...)`. Coil loads only at the first size, so an enlarged sticker gets blurry without it |
 | Save the sticker canvas as an image | `stickerState.capture()` from `rememberCoroutineScope()`. It gives a transparent PNG `Uri` in the cache. Upload it with `PresignedUrlUploader.uploadPng`, then delete it |
-| Snackbar (toast) | `MainScreen` provides `LocalSopkathonSnackbarState`. In `XxxRoute`, get `LocalSopkathonSnackbarState.current` and, for a `ShowXxxSnackbar` effect, call `show(SopkathonSnackbarVisuals(message, type, description, actionLabel), onActionClick = { })`. It runs in the `MainScreen` scope, so it stays on screen when you navigate right after (e.g. upload, then feed). The same snackbar is ignored while it is showing or waiting. In `XxxScreen`, put `SopkathonSnackbarHost(Modifier.align(Alignment.TopCenter))` last in the content `Box` below the top app bar. A screen without the host doesn't show it, but it still closes on time |
 
 ## Resources
 
