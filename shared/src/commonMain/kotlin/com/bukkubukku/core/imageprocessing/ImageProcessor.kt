@@ -9,7 +9,7 @@ interface ImageProcessor {
 
     suspend fun processPortrait(sourceUri: String): PortraitCutout
 
-    // 선택 좌표가 없으면 전체 전경, 배경을 선택하면 NO_FOREGROUND 반환
+    // 선택 좌표가 없으면 전체 전경 추출, 배경을 선택하면 CutoutException(Reason.NO_FOREGROUND) 발생
     suspend fun processClothing(sourceUri: String, selection: ClothingPoint? = null): ClothingCutout
 
     // 확정, 재선택 또는 편집 취소 시 호출자가 임시 결과 해제
