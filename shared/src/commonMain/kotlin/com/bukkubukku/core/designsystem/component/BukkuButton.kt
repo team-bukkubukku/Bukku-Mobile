@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,7 +37,7 @@ enum class BukkuButtonType {
     Danger,
 }
 
-private val ButtonShape = RoundedCornerShape(24.dp)
+private val ButtonShape = CircleShape
 private val GlossShape = RoundedCornerShape(10.dp)
 
 // 버튼에서만 쓰는 값이라 테마 토큰 대신 버튼 안에 둠
@@ -82,7 +83,8 @@ fun BukkuButton(
             .fillMaxWidth()
             .height(48.dp)
             .alpha(if (enabled) 1f else 0.4f)
-            .then(if (isPressed) Modifier else Modifier.dropShadow(ButtonShape, shadow.drop))
+            // 투명도 레이어 밖으로 나간 그림자가 네모나게 잘려서 비활성일 때는 제외
+            .then(if (isPressed || !enabled) Modifier else Modifier.dropShadow(ButtonShape, shadow.drop))
             .background(background, ButtonShape)
             .innerShadow(ButtonShape, if (isPressed) PressedInnerShadow else shadow.inner)
             // 눌림 상태를 받아야 해서 noRippleClickable 대신 직접 지정
@@ -98,8 +100,10 @@ fun BukkuButton(
         if (type != BukkuButtonType.Glass) {
             Box(
                 modifier = Modifier
-                    .matchParentSize()
-                    .padding(start = 10.dp, top = 2.dp, end = 10.dp, bottom = 26.dp)
+                    .align(Alignment.TopCenter)
+                    .padding(start = 10.dp, top = 2.dp, end = 10.dp)
+                    .fillMaxWidth()
+                    .height(20.dp)
                     .alpha(if (isPressed) 0.4f else 1f)
                     .background(GlossBrush, GlossShape),
             )
@@ -153,6 +157,11 @@ private fun BukkuButtonPreview() {
                 text = "파티 만들기",
                 onClick = {},
                 enabled = false,
+            )
+            BukkuButton(
+                text = "갈아입히기",
+                onClick = {},
+                modifier = Modifier.height(52.dp),
             )
         }
     }
