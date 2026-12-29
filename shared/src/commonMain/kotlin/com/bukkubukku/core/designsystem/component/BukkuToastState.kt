@@ -1,5 +1,6 @@
 package com.bukkubukku.core.designsystem.component
 
+import androidx.compose.material3.SnackbarData
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarVisuals
@@ -59,6 +60,11 @@ class BukkuToastState internal constructor(
         showJob?.cancel()
         showJob = scope.launch { hostState.showSnackbar(toast) }
     }
+
+    internal fun dismiss(toast: SnackbarData) {
+        latestToast = null
+        toast.dismiss()
+    }
 }
 
 val LocalBukkuToastState = staticCompositionLocalOf<BukkuToastState> {
@@ -81,7 +87,7 @@ fun rememberBukkuToastState(): BukkuToastState {
                 containsText = true,
             ) ?: TOAST_DURATION_MILLIS,
         )
-        currentToast.dismiss()
+        state.dismiss(currentToast)
     }
     return state
 }
