@@ -44,7 +44,7 @@ class AppVersionTest {
 
     @Test
     fun rejectsInvalidNames() {
-        listOf("1.0", "1.0.0.0", "1.0.100", "1.100.0", "1.0.a", "1.0.0-beta").forEach { name ->
+        listOf("1.0", "1.0.0.0", "1.0.100", "1.100.0", "1000.0.0", "1.0.a", "1.0.0-beta").forEach { name ->
             assertFailsWith<IllegalArgumentException>(name) { AppVersion.codesOf(name) }
         }
     }

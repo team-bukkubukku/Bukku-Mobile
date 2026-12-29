@@ -1,5 +1,5 @@
 object AppVersion {
-    private val NAME_REGEX = Regex("""\d+\.\d{1,2}\.\d{1,2}""")
+    private val NAME_REGEX = Regex("""\d{1,3}\.\d{1,2}\.\d{1,2}""")
 
     fun codesOf(name: String): IntRange {
         require(NAME_REGEX.matches(name)) { "Version name must be x.y.z: $name" }
