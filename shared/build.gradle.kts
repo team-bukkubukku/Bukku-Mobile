@@ -109,3 +109,17 @@ dependencies {
 compose.resources {
     packageOfResClass = "com.bukkubukku.resources"
 }
+
+val checkIosVersion by tasks.registering {
+    val name = providers.environmentVariable("MARKETING_VERSION")
+    val number = providers.environmentVariable("CURRENT_PROJECT_VERSION")
+
+    doLast {
+        val codes = AppVersion.codesOf(name.get())
+        require(number.get().toIntOrNull() in codes) { "CURRENT_PROJECT_VERSION for ${name.get()} must be $codes: ${number.get()}" }
+    }
+}
+
+tasks.matching { it.name == "embedAndSignAppleFrameworkForXcode" }.configureEach {
+    dependsOn(checkIosVersion)
+}

@@ -4,6 +4,8 @@ agp = "9.5.3"
 android-compileSdk = "37"
 android-minSdk = "24"
 android-targetSdk = "36"
+android-versionName = "1.0.0"
+android-versionBuild = "0"
 
 # Kotlin
 kotlin = "2.5.0"
