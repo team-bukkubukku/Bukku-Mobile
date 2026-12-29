@@ -16,6 +16,19 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import java.io.File
 import java.util.UUID
+import kotlin.time.Duration.Companion.hours
+
+private val resultFolderName = Regex("[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}")
+
+// 편집 중 앱 종료로 discard가 호출되지 않은 결과 정리
+internal fun deleteExpiredCutouts(directory: File, now: Long = System.currentTimeMillis()) {
+    val cutoff = now - 24.hours.inWholeMilliseconds
+    directory.listFiles()?.forEach { folder ->
+        if (folder.isDirectory && resultFolderName.matches(folder.name) && folder.lastModified() in 1L..cutoff) {
+            folder.deleteRecursively()
+        }
+    }
+}
 
 internal class CutoutFiles(private val context: Context) {
     private val directory = File(context.cacheDir, "cutouts")
@@ -37,6 +50,7 @@ internal class CutoutFiles(private val context: Context) {
         val folder = File(directory, UUID.randomUUID().toString())
         var completed = false
         try {
+            deleteExpiredCutouts(directory)
             check(folder.mkdirs())
             val result = block(folder)
             currentCoroutineContext().ensureActive()
