@@ -1,0 +1,169 @@
+package com.bukkubukku.presentation.party.component
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.draw.innerShadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.shadow.Shadow
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import com.bukkubukku.core.common.extensions.noRippleClickable
+import com.bukkubukku.core.designsystem.component.BukkuText
+import com.bukkubukku.core.designsystem.theme.BukkuTheme
+import com.bukkubukku.presentation.party.PartyListUiState
+import com.bukkubukku.presentation.party.model.PartyUiModel
+import com.bukkubukku.resources.Res
+import com.bukkubukku.resources.party_list_my_profile_caption
+import org.jetbrains.compose.resources.stringResource
+
+private val CardShape = RoundedCornerShape(24.dp)
+
+// 파티 카드에서만 쓰는 값이라 테마 토큰 대신 파일 안에 둠
+private val CardDropShadow = Shadow(
+    radius = 26.dp,
+    color = Color(0x1F2B4A66),
+    offset = DpOffset(0.dp, 8.dp),
+)
+private val CardInnerShadow = Shadow(
+    radius = 0.dp,
+    color = Color(0xFFFFFFFF),
+    offset = DpOffset(0.dp, 1.dp),
+)
+private val AvatarBrush = Brush.verticalGradient(
+    0f to Color(0xFFEAF4FC),
+    1f to Color(0xFFCFE3F3),
+)
+private val AvatarShadowColor = Color(0x241F3359)
+
+@Composable
+fun PartyCard(
+    party: PartyUiModel,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .dropShadow(CardShape, CardDropShadow)
+            .background(BukkuTheme.colors.bgWindow, CardShape)
+            .innerShadow(CardShape, CardInnerShadow)
+            .noRippleClickable(onClick = onClick)
+            .padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        BukkuText(
+            text = party.name,
+            style = BukkuTheme.typography.titlePage,
+            color = BukkuTheme.colors.textPrimary,
+            overflow = TextOverflow.Ellipsis,
+            maxLines = 1,
+        )
+        Row {
+            PartyAvatar(
+                imageUrl = party.myProfileImageUrl,
+                size = 56.dp,
+            )
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(start = 12.dp, top = 2.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                BukkuText(
+                    text = party.myNickname,
+                    style = BukkuTheme.typography.titleSection,
+                    color = BukkuTheme.colors.textPrimary,
+                    overflow = TextOverflow.Ellipsis,
+                    maxLines = 1,
+                )
+                BukkuText(
+                    text = stringResource(Res.string.party_list_my_profile_caption),
+                    style = BukkuTheme.typography.textCaption,
+                    color = BukkuTheme.colors.textSecondary,
+                )
+            }
+            Row(
+                modifier = Modifier
+                    .align(Alignment.CenterVertically)
+                    .padding(end = 2.dp),
+                horizontalArrangement = Arrangement.spacedBy((-8).dp),
+            ) {
+                party.memberProfileImageUrls.forEach { imageUrl ->
+                    PartyAvatar(
+                        imageUrl = imageUrl,
+                        size = 28.dp,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PartyAvatar(
+    imageUrl: String?,
+    size: Dp,
+    modifier: Modifier = Modifier,
+) {
+    // 피그마에서 그림자 거리와 흐림이 아바타 크기에 비례
+    val shadow = Shadow(
+        radius = size * 0.1875f,
+        color = AvatarShadowColor,
+        offset = DpOffset(0.dp, size * 0.0625f),
+    )
+    Box(
+        modifier = modifier
+            .size(size)
+            .dropShadow(CircleShape, shadow)
+            .background(AvatarBrush, CircleShape)
+            .clip(CircleShape),
+    ) {
+        if (imageUrl != null) {
+            AsyncImage(
+                model = imageUrl,
+                contentDescription = null,
+                modifier = Modifier.matchParentSize(),
+                contentScale = ContentScale.Crop,
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true, widthDp = 412)
+@Composable
+private fun PartyCardPreview() {
+    BukkuTheme {
+        Column(
+            modifier = Modifier
+                .background(BukkuTheme.colors.gradientScreen)
+                .padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            PartyListUiState.dummy.parties.forEach { party ->
+                PartyCard(
+                    party = party,
+                    onClick = {},
+                )
+            }
+        }
+    }
+}
