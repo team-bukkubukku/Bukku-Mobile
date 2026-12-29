@@ -55,6 +55,7 @@ private val GlassInnerShadow = Shadow(
 @Composable
 fun BukkuIconButton(
     icon: DrawableResource,
+    contentDescription: String?,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -75,7 +76,7 @@ fun BukkuIconButton(
         // 아이콘 파일 색(#1D2733)이 피그마 값이라 tint 없이 그대로 사용
         Image(
             painter = painterResource(icon),
-            contentDescription = null,
+            contentDescription = contentDescription,
             modifier = Modifier.align(Alignment.Center),
         )
     }
@@ -91,12 +92,12 @@ private fun BukkuIconButtonPreview() {
                 .padding(20.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            BukkuIconButton(icon = Res.drawable.ic_back_22, onClick = {})
-            BukkuIconButton(icon = Res.drawable.ic_x_22, onClick = {})
-            BukkuIconButton(icon = Res.drawable.ic_party_plus_22, onClick = {})
-            BukkuIconButton(icon = Res.drawable.ic_gear_22, onClick = {})
-            BukkuIconButton(icon = Res.drawable.ic_minihome_pencil_22, onClick = {})
-            BukkuIconButton(icon = Res.drawable.ic_party_enter_22, onClick = {})
+            BukkuIconButton(icon = Res.drawable.ic_back_22, contentDescription = null, onClick = {})
+            BukkuIconButton(icon = Res.drawable.ic_x_22, contentDescription = null, onClick = {})
+            BukkuIconButton(icon = Res.drawable.ic_party_plus_22, contentDescription = null, onClick = {})
+            BukkuIconButton(icon = Res.drawable.ic_gear_22, contentDescription = null, onClick = {})
+            BukkuIconButton(icon = Res.drawable.ic_minihome_pencil_22, contentDescription = null, onClick = {})
+            BukkuIconButton(icon = Res.drawable.ic_party_enter_22, contentDescription = null, onClick = {})
         }
     }
 }

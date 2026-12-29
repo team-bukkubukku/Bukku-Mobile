@@ -17,6 +17,9 @@ import com.bukkubukku.core.designsystem.theme.BukkuTheme
 import com.bukkubukku.resources.Res
 import com.bukkubukku.resources.ic_back_22
 import com.bukkubukku.resources.ic_x_22
+import com.bukkubukku.resources.top_bar_back
+import com.bukkubukku.resources.top_bar_close
+import org.jetbrains.compose.resources.stringResource
 
 enum class BukkuTopBarNavigation {
     Back,
@@ -40,6 +43,10 @@ fun BukkuTopBar(
             icon = when (navigation) {
                 BukkuTopBarNavigation.Back -> Res.drawable.ic_back_22
                 BukkuTopBarNavigation.Close -> Res.drawable.ic_x_22
+            },
+            contentDescription = when (navigation) {
+                BukkuTopBarNavigation.Back -> stringResource(Res.string.top_bar_back)
+                BukkuTopBarNavigation.Close -> stringResource(Res.string.top_bar_close)
             },
             onClick = onNavigationClick,
             modifier = Modifier

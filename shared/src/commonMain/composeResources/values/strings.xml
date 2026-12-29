@@ -1,4 +1,7 @@
 <resources>
+    <!-- 상단 바 -->
+    <string name="top_bar_back">뒤로 가기</string>
+    <string name="top_bar_close">닫기</string>
     <!-- 하단 탭 -->
     <string name="tab_party_list">파티 목록</string>
     <string name="tab_home">홈</string>
