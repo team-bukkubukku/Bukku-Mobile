@@ -65,7 +65,7 @@ detailNavGraph(
 
 ## Bottom Bar
 
-Screens with the bottom bar (party home, my dressing room, friend dressing room) wrap their route in `BottomBarScaffold` inside their own `xxxNavGraph`, and get `navigateToTab` from `MainNavHost`. A screen that is not a tab, like friend dressing room (`FriendDressroomNavigation.kt`), does the same and needs nothing in `MainTab`. Use the padding `BottomBarScaffold` gives instead of `paddingValues`. A new bottom tab also needs an entry in `MainTab`.
+Screens with the bottom bar (party home, my dressing room, friend dressing room) wrap their route in `BottomBarScaffold` inside their own `xxxNavGraph`, and get `navigateToTab` from `MainNavHost`. A screen that is not a tab, like friend dressing room (`FriendDressroomNavigation.kt`), does the same and needs nothing in `MainTab`. Use the padding `BottomBarScaffold` gives instead of `paddingValues`. A new bottom tab also needs an entry in `MainTab` and its own item in `MainBottomBar`. An entry in `MainTab` alone does not show up in the bar.
 
 Between two screens that both have the bar, the bar stays in place and only the content moves. When the other screen has no bar, the bar slides and swipes back with its screen.
 
