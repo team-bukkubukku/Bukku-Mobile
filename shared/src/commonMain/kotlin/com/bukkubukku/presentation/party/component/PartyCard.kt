@@ -35,7 +35,7 @@ import com.bukkubukku.resources.Res
 import com.bukkubukku.resources.party_list_my_profile_caption
 import org.jetbrains.compose.resources.stringResource
 
-private const val MaxMemberAvatarCount = 3
+private const val MAX_MEMBER_AVATAR_COUNT = 3
 private val CardShape = RoundedCornerShape(24.dp)
 
 // 파티 카드에서만 쓰는 값이라 테마 토큰 대신 파일 안에 둠
@@ -109,7 +109,7 @@ fun PartyCard(
                 horizontalArrangement = Arrangement.spacedBy((-8).dp),
             ) {
                 // 인원 제한이 없어서 피그마 시안처럼 3명까지만 표시
-                party.memberProfileImageUrls.take(MaxMemberAvatarCount).forEach { imageUrl ->
+                party.memberProfileImageUrls.take(MAX_MEMBER_AVATAR_COUNT).forEach { imageUrl ->
                     PartyAvatar(
                         imageUrl = imageUrl,
                         size = 28.dp,
