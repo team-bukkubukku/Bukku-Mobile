@@ -16,4 +16,7 @@
     <string name="party_list_section_joined">참여 중인 파티</string>
     <string name="party_list_my_profile_caption">이 파티의 내 프로필</string>
     <string name="party_list_setting">설정</string>
+    <!-- J02 내 파티 빈 목록 -->
+    <string name="party_list_empty_title">아직 들어간 파티가 없어요</string>
+    <string name="party_list_empty_caption">위에서 파티를 만들거나,\n받은 초대 코드로 참여해 보세요</string>
 </resources>
