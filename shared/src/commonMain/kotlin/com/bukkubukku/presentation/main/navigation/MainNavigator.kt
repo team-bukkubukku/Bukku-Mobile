@@ -7,6 +7,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navOptions
 import com.bukkubukku.presentation.home.navigation.navigateToHome
+import com.bukkubukku.presentation.intro.navigation.Intro
 import com.bukkubukku.presentation.party.navigation.PartyList
 
 class MainNavigator(
@@ -103,5 +104,5 @@ class MainNavigator(
 fun rememberMainNavigator(
     navController: NavHostController = rememberNavController(),
 ): MainNavigator = remember(navController) {
-    MainNavigator(navController, startDestination = PartyList)
+    MainNavigator(navController, startDestination = Intro)
 }
