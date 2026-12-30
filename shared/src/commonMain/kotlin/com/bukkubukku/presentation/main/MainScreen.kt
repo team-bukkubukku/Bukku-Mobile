@@ -1,6 +1,7 @@
 package com.bukkubukku.presentation.main
 
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -19,8 +20,8 @@ fun MainScreen(
         bottomBar = {
             if (navigator.shouldShowBottomBar()) {
                 MainBottomBar(
-                    currentTab = navigator.currentTab(),
                     onTabClick = navigator::navigateToTab,
+                    modifier = Modifier.navigationBarsPadding(),
                 )
             }
         },
