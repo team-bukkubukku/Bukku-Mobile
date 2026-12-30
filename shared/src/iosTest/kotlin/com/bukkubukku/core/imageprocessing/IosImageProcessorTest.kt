@@ -16,6 +16,9 @@ import kotlinx.cinterop.ptr
 import kotlinx.cinterop.reinterpret
 import kotlinx.cinterop.set
 import kotlinx.cinterop.value
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import platform.CoreGraphics.CGImageGetHeight
 import platform.CoreGraphics.CGImageGetWidth
 import platform.CoreGraphics.CGImageRelease
@@ -42,6 +45,73 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class IosImageProcessorTest {
+    @Test
+    fun failedProbeCanRecoverAndSuccessfulProbeIsCached() = runBlocking {
+        var attempts = 0
+        val processor = IosImageProcessor {
+            if (++attempts == 1) throw CutoutException(CutoutException.Reason.PROCESSING_FAILED)
+        }
+        val error = assertFailsWith<CutoutException> { processor.prepareModel() }
+        assertEquals(CutoutException.Reason.MODEL_NOT_READY, error.reason)
+        assertEquals(CutoutModelState.FAILED, processor.modelState.value)
+        processor.prepareModel()
+        processor.prepareModel()
+        assertEquals(2, attempts)
+        assertEquals(CutoutModelState.READY, processor.modelState.value)
+    }
+
+    @Test
+    fun inferenceFailureInvalidatesReadyStateIfProbeAlsoFails() = runBlocking {
+        var available = true
+        val processor = IosImageProcessor {
+            if (!available) throw CutoutException(CutoutException.Reason.PROCESSING_FAILED)
+        }
+        processor.prepareModel()
+        available = false
+        val error = assertFailsWith<CutoutException> {
+            processor.runCutout { throw CutoutException(CutoutException.Reason.PROCESSING_FAILED) }
+        }
+        assertEquals(CutoutException.Reason.MODEL_NOT_READY, error.reason)
+        assertEquals(CutoutModelState.FAILED, processor.modelState.value)
+    }
+
+    @Test
+    fun individualImageErrorsKeepModelReady() = runBlocking {
+        val processor = IosImageProcessor {}
+        for (reason in listOf(CutoutException.Reason.NO_FACE, CutoutException.Reason.PROCESSING_FAILED)) {
+            val error = assertFailsWith<CutoutException> {
+                processor.runCutout { throw CutoutException(reason) }
+            }
+            assertEquals(reason, error.reason)
+            assertEquals(CutoutModelState.READY, processor.modelState.value)
+        }
+    }
+
+    @Test
+    fun cancellationBeforeDeliveryRemovesSavedFiles() = runBlocking {
+        val processor = IosImageProcessor {}
+        val files = CutoutFiles()
+        val image = UIGraphicsImageRenderer(size = CGSizeMake(8.0, 8.0)).imageWithActions {
+            UIRectFill(CGRectMake(0.0, 0.0, 8.0, 8.0))
+        }
+        val result = files.save(image, image) as PortraitCutout
+        val folder = checkNotNull(NSURL.URLWithString(result.previewUri)?.path).substringBeforeLast('/')
+        try {
+            assertTrue(NSFileManager.defaultManager.fileExistsAtPath(folder))
+            val job = launch {
+                processor.runCutout { context ->
+                    context.cancel()
+                    result
+                }
+            }
+            job.join()
+            assertTrue(job.isCancelled)
+            assertFalse(NSFileManager.defaultManager.fileExistsAtPath(folder))
+        } finally {
+            files.delete(result)
+        }
+    }
+
     @Test
     fun unreadableFileIsRejected() {
         val error = assertFailsWith<CutoutException> { decodeImage("file:///missing.png") }
