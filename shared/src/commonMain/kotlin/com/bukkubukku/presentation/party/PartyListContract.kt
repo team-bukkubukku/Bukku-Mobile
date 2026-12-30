@@ -12,6 +12,7 @@ data class PartyListUiState(
                 PartyUiModel(
                     partyId = 1L,
                     name = "부꾸부꾸 기획팟",
+                    hasMyProfile = true,
                     myNickname = "세림",
                     myProfileImageUrl = null,
                     memberProfileImageUrls = listOf(null, null, null),
@@ -19,7 +20,16 @@ data class PartyListUiState(
                 PartyUiModel(
                     partyId = 2L,
                     name = "동기 아지트",
+                    hasMyProfile = true,
                     myNickname = "림림",
+                    myProfileImageUrl = null,
+                    memberProfileImageUrls = listOf(null),
+                ),
+                PartyUiModel(
+                    partyId = 3L,
+                    name = "연말 홈파티",
+                    hasMyProfile = false,
+                    myNickname = "",
                     myProfileImageUrl = null,
                     memberProfileImageUrls = listOf(null),
                 ),
