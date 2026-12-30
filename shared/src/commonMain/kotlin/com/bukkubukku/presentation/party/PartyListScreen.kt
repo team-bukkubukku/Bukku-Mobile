@@ -21,6 +21,8 @@ import com.bukkubukku.core.designsystem.theme.BukkuTheme
 import com.bukkubukku.presentation.party.component.PartyActionCard
 import com.bukkubukku.presentation.party.component.PartyCard
 import com.bukkubukku.presentation.party.component.PartyEmptyState
+import com.bukkubukku.presentation.party.component.PartySkeletonCard
+import com.bukkubukku.presentation.party.component.PartySkeletonType
 import com.bukkubukku.resources.Res
 import com.bukkubukku.resources.ic_gear_22
 import com.bukkubukku.resources.ic_party_enter_22
@@ -110,21 +112,36 @@ private fun PartyListScreen(
                 color = BukkuTheme.colors.textSecondary,
             )
         }
-        if (uiState.parties.isEmpty()) {
+        if (uiState.isLoading) {
+            // 01-01-2(J07) 불러오는 중: 응답 전에는 빈 상태를 보여주지 않음
+            item {
+                PartySkeletonCard(
+                    type = PartySkeletonType.Active,
+                    modifier = Modifier.padding(bottom = 16.dp),
+                )
+            }
+            item {
+                PartySkeletonCard(
+                    type = PartySkeletonType.Waiting,
+                    modifier = Modifier.padding(bottom = 16.dp),
+                )
+            }
+        } else if (uiState.parties.isEmpty()) {
             item {
                 // 피그마: "참여 중인 파티" 아래 80 (라벨 아래 여백 8 + 72)
                 PartyEmptyState(modifier = Modifier.padding(top = 72.dp))
             }
-        }
-        items(
-            items = uiState.parties,
-            key = { party -> party.partyId },
-        ) { party ->
-            PartyCard(
-                party = party,
-                onClick = { onPartyClick(party.partyId) },
-                modifier = Modifier.padding(bottom = 16.dp),
-            )
+        } else {
+            items(
+                items = uiState.parties,
+                key = { party -> party.partyId },
+            ) { party ->
+                PartyCard(
+                    party = party,
+                    onClick = { onPartyClick(party.partyId) },
+                    modifier = Modifier.padding(bottom = 16.dp),
+                )
+            }
         }
     }
 }
@@ -150,6 +167,21 @@ private fun PartyListScreenEmptyPreview() {
     BukkuTheme {
         PartyListScreen(
             uiState = PartyListUiState(),
+            onSettingClick = {},
+            onCreateClick = {},
+            onJoinClick = {},
+            onPartyClick = {},
+            modifier = Modifier.background(BukkuTheme.colors.gradientScreen),
+        )
+    }
+}
+
+@ScreenPreview
+@Composable
+private fun PartyListScreenLoadingPreview() {
+    BukkuTheme {
+        PartyListScreen(
+            uiState = PartyListUiState(isLoading = true),
             onSettingClick = {},
             onCreateClick = {},
             onJoinClick = {},
