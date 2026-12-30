@@ -1,9 +1,10 @@
 package com.bukkubukku.presentation.main
 
+import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import com.bukkubukku.presentation.main.navigation.MainNavHost
@@ -17,18 +18,14 @@ fun MainScreen(
     Scaffold(
         modifier = modifier.fillMaxSize(),
         containerColor = Color.Transparent,
-        bottomBar = {
-            if (navigator.shouldShowBottomBar()) {
-                MainBottomBar(
-                    onTabClick = navigator::navigateToTab,
-                    modifier = Modifier.navigationBarsPadding(),
+    ) { innerPadding ->
+        SharedTransitionLayout {
+            CompositionLocalProvider(LocalSharedTransitionScope provides this) {
+                MainNavHost(
+                    navigator = navigator,
+                    paddingValues = innerPadding,
                 )
             }
-        },
-    ) { innerPadding ->
-        MainNavHost(
-            navigator = navigator,
-            paddingValues = innerPadding,
-        )
+        }
     }
 }

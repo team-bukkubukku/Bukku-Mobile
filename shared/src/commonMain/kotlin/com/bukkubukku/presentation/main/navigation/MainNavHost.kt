@@ -31,7 +31,13 @@ fun MainNavHost(
         predictivePopExitTransition = { screenPopExit(ScreenTransition.SLIDE, LinearEasing) },
     ) {
         partyListNavGraph(paddingValues = paddingValues)
-        homeNavGraph(paddingValues = paddingValues)
-        myDressroomNavGraph(paddingValues = paddingValues)
+        homeNavGraph(
+            paddingValues = paddingValues,
+            navigateToTab = navigator::navigateToTab,
+        )
+        myDressroomNavGraph(
+            paddingValues = paddingValues,
+            navigateToTab = navigator::navigateToTab,
+        )
     }
 }

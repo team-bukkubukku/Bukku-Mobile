@@ -8,6 +8,8 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptions
 import androidx.navigation.compose.composable
 import com.bukkubukku.presentation.dressroom.MyDressroomRoute
+import com.bukkubukku.presentation.main.BottomBarScaffold
+import com.bukkubukku.presentation.main.navigation.MainTab
 import com.bukkubukku.presentation.main.navigation.Route
 import kotlinx.serialization.Serializable
 
@@ -21,10 +23,16 @@ fun NavController.navigateToMyDressroom(navOptions: NavOptions? = null) {
 
 fun NavGraphBuilder.myDressroomNavGraph(
     paddingValues: PaddingValues,
+    navigateToTab: (MainTab) -> Unit,
 ) {
     composable<MyDressroom> {
-        MyDressroomRoute(
-            modifier = Modifier.padding(paddingValues),
-        )
+        BottomBarScaffold(
+            paddingValues = paddingValues,
+            onTabClick = navigateToTab,
+        ) { contentPadding ->
+            MyDressroomRoute(
+                modifier = Modifier.padding(contentPadding),
+            )
+        }
     }
 }

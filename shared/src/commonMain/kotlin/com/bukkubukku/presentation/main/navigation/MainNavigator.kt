@@ -1,12 +1,9 @@
 package com.bukkubukku.presentation.main.navigation
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navOptions
 import com.bukkubukku.presentation.home.navigation.navigateToHome
@@ -24,21 +21,6 @@ class MainNavigator(
             transition = ScreenTransition.SLIDE
         }
     }
-
-    @Composable
-    fun currentDestination(): NavDestination? {
-        val backStackEntry by navController.currentBackStackEntryAsState()
-        return backStackEntry?.destination
-    }
-
-    @Composable
-    fun currentTab(): MainTab? {
-        val destination = currentDestination()
-        return MainTab.entries.find { tab -> destination?.hasRoute(tab.route::class) == true }
-    }
-
-    @Composable
-    fun shouldShowBottomBar(): Boolean = currentTab() != null
 
     /**
      * 하단 탭 화면으로 이동하는 함수

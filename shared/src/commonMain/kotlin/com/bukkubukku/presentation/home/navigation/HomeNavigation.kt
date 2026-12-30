@@ -8,10 +8,12 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptions
 import androidx.navigation.compose.composable
 import com.bukkubukku.presentation.home.HomeRoute
+import com.bukkubukku.presentation.main.BottomBarScaffold
+import com.bukkubukku.presentation.main.navigation.MainTab
 import com.bukkubukku.presentation.main.navigation.Route
 import kotlinx.serialization.Serializable
 
-// C01 파티 홈 (하단 탭)
+// 03-01 파티 홈 (하단 탭)
 @Serializable
 data object Home : Route
 
@@ -21,10 +23,16 @@ fun NavController.navigateToHome(navOptions: NavOptions? = null) {
 
 fun NavGraphBuilder.homeNavGraph(
     paddingValues: PaddingValues,
+    navigateToTab: (MainTab) -> Unit,
 ) {
     composable<Home> {
-        HomeRoute(
-            modifier = Modifier.padding(paddingValues),
-        )
+        BottomBarScaffold(
+            paddingValues = paddingValues,
+            onTabClick = navigateToTab,
+        ) { contentPadding ->
+            HomeRoute(
+                modifier = Modifier.padding(contentPadding),
+            )
+        }
     }
 }
