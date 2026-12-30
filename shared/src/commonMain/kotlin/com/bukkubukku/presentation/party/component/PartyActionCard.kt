@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -60,12 +60,12 @@ fun PartyActionCard(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(72.dp)
+            .heightIn(min = 72.dp) // 기본은 피그마 72, 글꼴을 크게 하면 늘어남
             .dropShadow(ActionCardShape, ActionCardDropShadow)
             .background(BukkuTheme.colors.bgWindow, ActionCardShape)
             .innerShadow(ActionCardShape, ActionCardInnerShadow)
             .noRippleClickable(onClick = onClick)
-            .padding(start = 14.dp, end = 13.dp),
+            .padding(start = 14.dp, top = 12.dp, end = 13.dp, bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // 카드 전체가 하나의 버튼이라 동그라미는 화면 읽기에서 따로 읽지 않음
