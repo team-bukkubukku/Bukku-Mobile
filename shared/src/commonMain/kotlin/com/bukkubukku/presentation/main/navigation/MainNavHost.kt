@@ -1,5 +1,6 @@
 package com.bukkubukku.presentation.main.navigation
 
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,6 +23,12 @@ fun MainNavHost(
         modifier = modifier
             .fillMaxSize()
             .consumeWindowInsets(paddingValues), // 키보드 올라올 때 하단 패딩 소비
+        enterTransition = { screenEnter(navigator.transition) },
+        exitTransition = { screenExit(navigator.transition) },
+        popEnterTransition = { screenPopEnter(navigator.transition) },
+        popExitTransition = { screenPopExit(navigator.transition) },
+        predictivePopEnterTransition = { screenPopEnter(ScreenTransition.SLIDE, LinearEasing) },
+        predictivePopExitTransition = { screenPopExit(ScreenTransition.SLIDE, LinearEasing) },
     ) {
         partyListNavGraph(paddingValues = paddingValues)
         homeNavGraph(paddingValues = paddingValues)
