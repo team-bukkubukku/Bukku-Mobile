@@ -70,7 +70,7 @@ class XxxViewModel(
 }
 ```
 
-API calls: [network](network.md)
+API calls: [network](../network/api.md)
 
 ## Route, Screen, Preview
 
@@ -198,5 +198,5 @@ A bottom tab also needs an entry in `MainTab` and a branch in `MainNavigator.nav
 | Snackbar or navigation flag in UiState | `XxxUiEffect` |
 | `MutableSharedFlow` for effects | `Channel(Channel.BUFFERED).receiveAsFlow()` |
 | Dialog visibility as an effect | `isXxxDialogVisible` in UiState |
-| DTO in UiState | UI model in `model/` ([network](network.md)) |
+| DTO in UiState | UI model in `model/` ([network](../network/api.md)) |
 | `composable<Xxx> { }` written in `MainNavHost` | `xxxNavGraph()` in the screen's `navigation/` |

@@ -2,11 +2,12 @@
 
 | Working on | Read |
 | --- | --- |
-| New screen, ViewModel, UiState, UiEffect, navigation | [screen](screen.md) |
-| API, DTO, error handling | [network](network.md) |
-| List paging, infinite scroll | [network](network.md#cursor-paging) |
-| Composable, naming, design tokens, Figma values, Preview | [compose](compose.md) |
-| Strings, fonts, images (`Res`) | [compose](compose.md#resources) |
+| New screen, ViewModel, UiState, UiEffect, navigation | [screen](ui/screen.md) |
+| API, DTO, error handling | [api](network/api.md) |
+| List paging, infinite scroll, search | [paging](network/paging.md) |
+| Image upload | [image-upload](network/image-upload.md) |
+| Composable, naming, design tokens, Figma values, Preview | [compose](ui/compose.md) |
+| Strings, fonts, images (`Res`) | [compose](ui/compose.md#resources) |
 | Injecting a class, ViewModel, platform object | [DI](#di-metro) |
 
 ## Modules
@@ -88,4 +89,5 @@ Without `base.url` the build fails. A new git worktree has no `local.properties`
 
 - Headings and tables in English. Korean only in code comments.
 - One topic in one doc. Only rules the team agreed on.
+- Put a new doc in its folder (`ui/` for screens, `network/` for the server) and add a row to the table at the top.
 - Change a rule → update the doc in the same PR.

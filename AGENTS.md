@@ -6,7 +6,7 @@ Commands: Android build `./gradlew :androidApp:assembleDebug`, iOS compile `./gr
 
 ## Before editing
 
-Find the task in [docs/index.md](docs/index.md) and read that page first. For a new screen, follow [docs/screen.md](docs/screen.md).
+Find the task in [docs/index.md](docs/index.md) and read that page first. For a new screen, follow [docs/ui/screen.md](docs/ui/screen.md).
 
 ## Rules
 
