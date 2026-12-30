@@ -33,6 +33,7 @@ data class BukkuShadows(
     val shadowButtonPrimary: BukkuShadow,
     val shadowButtonGlass: BukkuShadow,
     val shadowButtonDanger: BukkuShadow,
+    val shadowToast: Shadow,
 )
 
 val defaultBukkuShadows = BukkuShadows(
@@ -48,6 +49,7 @@ val defaultBukkuShadows = BukkuShadows(
         drop = Shadow(radius = 10.dp, color = Color(0x40CC4073), offset = DpOffset(0.dp, 4.dp)),
         inner = Shadow(radius = 0.dp, color = Color(0xE6FFFFFF), offset = DpOffset(0.dp, 1.dp)),
     ),
+    shadowToast = Shadow(radius = 20.dp, color = Color(0x332B4A66), offset = DpOffset(0.dp, 8.dp)),
 )
 
 @Preview(showBackground = true, widthDp = 360)
@@ -80,6 +82,20 @@ private fun BukkuShadowsPreview() {
                 shadow = shadows.shadowButtonDanger,
                 textColor = colors.textInverse,
             )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+                    .dropShadow(CircleShape, shadows.shadowToast)
+                    .background(colors.bgToast, CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = "bgToast / shadowToast",
+                    style = BukkuTheme.typography.textLabelStrong,
+                    color = colors.textInverse,
+                )
+            }
         }
     }
 }
