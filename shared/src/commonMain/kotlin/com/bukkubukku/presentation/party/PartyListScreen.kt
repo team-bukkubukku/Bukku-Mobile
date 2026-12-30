@@ -43,11 +43,12 @@ fun PartyListRoute(
 
     PartyListScreen(
         uiState = uiState,
-        // TODO: D01-1 설정, J03 파티 만들기, J05 코드 입력, C01 파티 홈 화면이 생기면 연결
+        // TODO: D01-1 설정, J03 파티 만들기, J05 코드 입력, C01 파티 홈, FL1-1 닉네임 입력 화면이 생기면 연결
         onSettingClick = {},
         onCreateClick = {},
         onJoinClick = {},
         onPartyClick = {},
+        onCreateProfileClick = {},
         modifier = modifier,
     )
 }
@@ -59,6 +60,7 @@ private fun PartyListScreen(
     onCreateClick: () -> Unit,
     onJoinClick: () -> Unit,
     onPartyClick: (Long) -> Unit,
+    onCreateProfileClick: (Long) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
@@ -115,7 +117,9 @@ private fun PartyListScreen(
         ) { party ->
             PartyCard(
                 party = party,
-                onClick = { onPartyClick(party.partyId) },
+                onClick = {
+                    if (party.hasMyProfile) onPartyClick(party.partyId) else onCreateProfileClick(party.partyId)
+                },
                 modifier = Modifier.padding(bottom = 16.dp),
             )
         }
@@ -132,6 +136,7 @@ private fun PartyListScreenPreview() {
             onCreateClick = {},
             onJoinClick = {},
             onPartyClick = {},
+            onCreateProfileClick = {},
             modifier = Modifier.background(BukkuTheme.colors.gradientScreen),
         )
     }
