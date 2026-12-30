@@ -14,6 +14,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.bukkubukku.core.designsystem.component.bukkuToastAnchor
 import com.bukkubukku.core.designsystem.theme.BukkuTheme
 import com.bukkubukku.presentation.main.navigation.MainTab
 
@@ -54,6 +55,7 @@ fun AnimatedVisibilityScope.BottomBarScaffold(
                             sharedContentState = rememberSharedContentState(BOTTOM_BAR_KEY),
                             animatedVisibilityScope = this@BottomBarScaffold,
                         )
+                        .bukkuToastAnchor()
                         .padding(bottom = paddingValues.calculateBottomPadding()),
                 )
             }
