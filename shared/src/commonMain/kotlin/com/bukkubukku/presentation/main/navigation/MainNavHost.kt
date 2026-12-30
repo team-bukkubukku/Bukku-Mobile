@@ -6,8 +6,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
+import com.bukkubukku.presentation.dressroom.navigation.myDressroomNavGraph
 import com.bukkubukku.presentation.home.navigation.homeNavGraph
-import com.bukkubukku.presentation.minihome.navigation.myMiniHomeNavGraph
 import com.bukkubukku.presentation.party.navigation.partyListNavGraph
 
 @Composable
@@ -25,6 +25,6 @@ fun MainNavHost(
     ) {
         partyListNavGraph(paddingValues = paddingValues)
         homeNavGraph(paddingValues = paddingValues)
-        myMiniHomeNavGraph(paddingValues = paddingValues)
+        myDressroomNavGraph(paddingValues = paddingValues)
     }
 }

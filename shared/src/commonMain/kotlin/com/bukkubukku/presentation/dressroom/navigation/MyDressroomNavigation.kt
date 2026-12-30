@@ -1,4 +1,4 @@
-package com.bukkubukku.presentation.minihome.navigation
+package com.bukkubukku.presentation.dressroom.navigation
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
@@ -7,23 +7,23 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptions
 import androidx.navigation.compose.composable
+import com.bukkubukku.presentation.dressroom.MyDressroomRoute
 import com.bukkubukku.presentation.main.navigation.Route
-import com.bukkubukku.presentation.minihome.MiniHomeRoute
 import kotlinx.serialization.Serializable
 
-// C06 내 드레스룸 (하단 탭)
+// 05-02 내 드레스룸 (하단 탭)
 @Serializable
-data object MyMiniHome : Route
+data object MyDressroom : Route
 
-fun NavController.navigateToMyMiniHome(navOptions: NavOptions? = null) {
-    navigate(MyMiniHome, navOptions)
+fun NavController.navigateToMyDressroom(navOptions: NavOptions? = null) {
+    navigate(MyDressroom, navOptions)
 }
 
-fun NavGraphBuilder.myMiniHomeNavGraph(
+fun NavGraphBuilder.myDressroomNavGraph(
     paddingValues: PaddingValues,
 ) {
-    composable<MyMiniHome> {
-        MiniHomeRoute(
+    composable<MyDressroom> {
+        MyDressroomRoute(
             modifier = Modifier.padding(paddingValues),
         )
     }

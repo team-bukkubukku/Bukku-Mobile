@@ -9,8 +9,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navOptions
+import com.bukkubukku.presentation.dressroom.navigation.navigateToMyDressroom
 import com.bukkubukku.presentation.home.navigation.navigateToHome
-import com.bukkubukku.presentation.minihome.navigation.navigateToMyMiniHome
 import com.bukkubukku.presentation.party.navigation.PartyList
 import com.bukkubukku.presentation.party.navigation.navigateToPartyList
 
@@ -43,7 +43,7 @@ class MainNavigator(
         when (tab) {
             MainTab.PARTY_LIST -> navController.navigateToPartyList(navOptions)
             MainTab.HOME -> navController.navigateToHome(navOptions)
-            MainTab.MY_MINIHOME -> navController.navigateToMyMiniHome(navOptions)
+            MainTab.MY_DRESSROOM -> navController.navigateToMyDressroom(navOptions)
         }
     }
 }
