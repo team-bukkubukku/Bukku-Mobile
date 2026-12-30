@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 1 | `presentation/<screen>/` | `XxxContract.kt`, `XxxScreen.kt`, `XxxViewModel.kt` + `component/` (templates below) |
 | 2 | `presentation/<screen>/navigation/XxxNavigation.kt` | `@Serializable data object Xxx : Route` (with args: `data class Xxx(val id: Long) : Route`), `NavController.navigateToXxx()`, `NavGraphBuilder.xxxNavGraph()` |
-| 3 | `MainNavHost.kt` | One line: `xxxNavGraph(...)` |
+| 3 | `MainNavHost.kt` | One line: `xxxNavGraph(...)` ([navigation](navigation.md)) |
 | 4 | Route of the screen that opens it | `navigateToXxx: () -> Unit` parameter, connected in `MainNavHost` |
 | 5 | `XxxViewModel.kt` | `@Inject @ViewModelKey @ContributesIntoMap(AppScope::class)` on the class |
 
@@ -123,80 +123,13 @@ private fun XxxScreenPreview() {
 }
 ```
 
-## Navigation
-
-Each screen owns its route in `navigation/XxxNavigation.kt` (see `party/navigation/PartyListNavigation.kt`). `MainNavHost` only calls `xxxNavGraph()` and connects the lambdas.
-
-```kotlin
-// presentation/xxx/navigation/XxxNavigation.kt
-@Serializable
-data object Xxx : Route
-
-fun NavController.navigateToXxx(navOptions: NavOptions? = null) {
-    navigate(Xxx, navOptions)
-}
-
-fun NavGraphBuilder.xxxNavGraph(
-    paddingValues: PaddingValues,
-    navigateToDetail: (Long) -> Unit,
-) {
-    composable<Xxx> {
-        XxxRoute(
-            navigateToDetail = navigateToDetail,
-            modifier = Modifier.padding(paddingValues),
-        )
-    }
-}
-
-// 인자 있는 화면: Route가 id를 받고, 화면에서 불러옴
-@Serializable
-data class Detail(val id: Long) : Route
-
-fun NavController.navigateToDetail(id: Long) {
-    navigate(Detail(id))
-}
-
-fun NavGraphBuilder.detailNavGraph(
-    paddingValues: PaddingValues,
-    navigateUp: () -> Unit,
-) {
-    composable<Detail> { backStackEntry ->
-        val detail = backStackEntry.toRoute<Detail>()
-        DetailRoute(
-            id = detail.id,
-            navigateUp = navigateUp,
-            modifier = Modifier.padding(paddingValues),
-        )
-    }
-}
-
-// DetailRoute 안
-LaunchedEffect(id) { viewModel.getDetail(id) }
-```
-
-```kotlin
-// MainNavHost
-xxxNavGraph(
-    paddingValues = paddingValues,
-    navigateToDetail = { id -> navigator.navController.navigateToDetail(id) },
-)
-detailNavGraph(
-    paddingValues = paddingValues,
-    navigateUp = navigator.navController::navigateUp,
-)
-```
-
-A bottom tab also needs an entry in `MainTab` and a branch in `MainNavigator.navigateToTab`.
-
 ## Don't / Do
 
 | Don't | Do |
 | --- | --- |
-| `navController` inside a Screen | `navigateToXxx` lambdas on the Route |
 | ViewModel inside `XxxScreen` | ViewModel only in `XxxRoute` (`metroViewModel()`) |
 | `XxxViewModel()` called directly | Annotate it (step 5), get it with `metroViewModel()` |
 | Snackbar or navigation flag in UiState | `XxxUiEffect` |
 | `MutableSharedFlow` for effects | `Channel(Channel.BUFFERED).receiveAsFlow()` |
 | Dialog visibility as an effect | `isXxxDialogVisible` in UiState |
 | DTO in UiState | UI model in `model/` ([network](../network/api.md)) |
-| `composable<Xxx> { }` written in `MainNavHost` | `xxxNavGraph()` in the screen's `navigation/` |
