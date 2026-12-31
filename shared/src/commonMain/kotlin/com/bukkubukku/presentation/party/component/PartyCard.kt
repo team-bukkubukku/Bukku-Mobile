@@ -37,18 +37,6 @@ import org.jetbrains.compose.resources.stringResource
 
 private const val MAX_MEMBER_AVATAR_COUNT = 3
 private val CardShape = RoundedCornerShape(24.dp)
-
-// 파티 카드에서만 쓰는 값이라 테마 토큰 대신 파일 안에 둠
-private val CardDropShadow = Shadow(
-    radius = 26.dp,
-    color = Color(0x1F2B4A66),
-    offset = DpOffset(0.dp, 8.dp),
-)
-private val CardInnerShadow = Shadow(
-    radius = 0.dp,
-    color = Color(0xFFFFFFFF),
-    offset = DpOffset(0.dp, 1.dp),
-)
 private val AvatarBrush = Brush.verticalGradient(
     0f to Color(0xFFEAF4FC),
     1f to Color(0xFFCFE3F3),
@@ -61,12 +49,14 @@ fun PartyCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val shadow = BukkuTheme.shadows.shadowCard
+
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .dropShadow(CardShape, CardDropShadow)
+            .dropShadow(CardShape, shadow.drop)
             .background(BukkuTheme.colors.bgWindow, CardShape)
-            .innerShadow(CardShape, CardInnerShadow)
+            .innerShadow(CardShape, shadow.inner)
             .noRippleClickable(onClick = onClick)
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),

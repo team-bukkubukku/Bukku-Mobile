@@ -17,12 +17,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.draw.innerShadow
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import com.bukkubukku.core.common.extensions.noRippleClickable
 import com.bukkubukku.core.designsystem.component.BukkuIconButton
@@ -37,18 +34,6 @@ import org.jetbrains.compose.resources.painterResource
 
 private val ActionCardShape = RoundedCornerShape(20.dp)
 
-// 파티 카드와 같은 그림자, 이 화면에서만 써서 테마 토큰 대신 파일 안에 둠
-private val ActionCardDropShadow = Shadow(
-    radius = 26.dp,
-    color = Color(0x1F2B4A66),
-    offset = DpOffset(0.dp, 8.dp),
-)
-private val ActionCardInnerShadow = Shadow(
-    radius = 0.dp,
-    color = Color(0xFFFFFFFF),
-    offset = DpOffset(0.dp, 1.dp),
-)
-
 @Composable
 fun PartyActionCard(
     icon: DrawableResource,
@@ -57,13 +42,15 @@ fun PartyActionCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val shadow = BukkuTheme.shadows.shadowCard
+
     Row(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 72.dp) // 기본은 피그마 72, 글꼴을 크게 하면 늘어남
-            .dropShadow(ActionCardShape, ActionCardDropShadow)
+            .dropShadow(ActionCardShape, shadow.drop)
             .background(BukkuTheme.colors.bgWindow, ActionCardShape)
-            .innerShadow(ActionCardShape, ActionCardInnerShadow)
+            .innerShadow(ActionCardShape, shadow.inner)
             .noRippleClickable(onClick = onClick)
             .padding(start = 14.dp, top = 12.dp, end = 13.dp, bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
