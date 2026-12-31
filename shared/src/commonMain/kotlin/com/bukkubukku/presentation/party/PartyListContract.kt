@@ -4,6 +4,7 @@ import com.bukkubukku.presentation.party.model.PartyUiModel
 
 data class PartyListUiState(
     val parties: List<PartyUiModel> = emptyList(),
+    val isLoading: Boolean = false,
 ) {
     companion object {
         // Preview, 서버 연결 전에 쓰는 예시 데이터
