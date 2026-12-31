@@ -16,9 +16,7 @@ import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.draw.innerShadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import com.bukkubukku.core.common.extensions.noRippleClickable
 import com.bukkubukku.core.designsystem.theme.BukkuTheme
@@ -41,16 +39,6 @@ private val GlossBrush = Brush.verticalGradient(
     0f to Color(0xE6FFFFFF),
     1f to Color(0x00FFFFFF),
 )
-private val GlassDropShadow = Shadow(
-    radius = 10.dp,
-    color = Color(0x1F2B4A66),
-    offset = DpOffset(0.dp, 4.dp),
-)
-private val GlassInnerShadow = Shadow(
-    radius = 0.dp,
-    color = Color(0xFFFFFFFF),
-    offset = DpOffset(0.dp, 1.dp),
-)
 
 @Composable
 fun BukkuIconButton(
@@ -59,12 +47,14 @@ fun BukkuIconButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val shadow = BukkuTheme.shadows.shadowButtonIcon
+
     Box(
         modifier = modifier
             .size(44.dp)
-            .dropShadow(CircleShape, GlassDropShadow)
+            .dropShadow(CircleShape, shadow.drop)
             .background(GlassBrush, CircleShape)
-            .innerShadow(CircleShape, GlassInnerShadow)
+            .innerShadow(CircleShape, shadow.inner)
             .noRippleClickable(onClick = onClick),
     ) {
         Box(
