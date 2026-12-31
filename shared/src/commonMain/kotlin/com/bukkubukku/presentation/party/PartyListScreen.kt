@@ -20,6 +20,7 @@ import com.bukkubukku.core.designsystem.preview.ScreenPreview
 import com.bukkubukku.core.designsystem.theme.BukkuTheme
 import com.bukkubukku.presentation.party.component.PartyActionCard
 import com.bukkubukku.presentation.party.component.PartyCard
+import com.bukkubukku.presentation.party.component.PartyListEmptyContent
 import com.bukkubukku.resources.Res
 import com.bukkubukku.resources.ic_gear_22
 import com.bukkubukku.resources.ic_party_enter_22
@@ -109,6 +110,12 @@ private fun PartyListScreen(
                 color = BukkuTheme.colors.textSecondary,
             )
         }
+        if (uiState.parties.isEmpty()) {
+            item {
+                // 피그마: "참여 중인 파티" 아래 80 (라벨 아래 여백 8 + 72)
+                PartyListEmptyContent(modifier = Modifier.padding(top = 72.dp))
+            }
+        }
         items(
             items = uiState.parties,
             key = { party -> party.partyId },
@@ -128,6 +135,21 @@ private fun PartyListScreenPreview() {
     BukkuTheme {
         PartyListScreen(
             uiState = PartyListUiState.dummy,
+            onSettingClick = {},
+            onCreateClick = {},
+            onJoinClick = {},
+            onPartyClick = {},
+            modifier = Modifier.background(BukkuTheme.colors.gradientScreen),
+        )
+    }
+}
+
+@ScreenPreview
+@Composable
+private fun PartyListScreenEmptyPreview() {
+    BukkuTheme {
+        PartyListScreen(
+            uiState = PartyListUiState(),
             onSettingClick = {},
             onCreateClick = {},
             onJoinClick = {},
