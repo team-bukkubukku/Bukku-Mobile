@@ -57,6 +57,18 @@ class MainNavigator(
     }
 
     /**
+     * 지정한 화면을 닫고 이전 화면으로 돌아가는 함수
+     *
+     * 이미 닫힌 화면이면 아무 동작 없음
+     * 뒤로, 닫기 버튼을 눌렀을 때나 저장을 마치고 화면을 닫을 때 사용
+     *
+     * @param T 닫을 화면의 Route
+     */
+    inline fun <reified T : Route> navigateUp() {
+        navController.popBackStack<T>(inclusive = true)
+    }
+
+    /**
      * 열려 있던 화면을 모두 닫고 새 화면으로 이동하는 함수
      *
      * 인트로, 로그인, 회원가입, 로그아웃, 계정 탈퇴를 마쳤을 때 사용
