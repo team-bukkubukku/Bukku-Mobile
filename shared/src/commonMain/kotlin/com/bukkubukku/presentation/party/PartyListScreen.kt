@@ -20,7 +20,7 @@ import com.bukkubukku.core.designsystem.preview.ScreenPreview
 import com.bukkubukku.core.designsystem.theme.BukkuTheme
 import com.bukkubukku.presentation.party.component.PartyActionCard
 import com.bukkubukku.presentation.party.component.PartyCard
-import com.bukkubukku.presentation.party.component.PartyEmptyState
+import com.bukkubukku.presentation.party.component.PartyListEmptyContent
 import com.bukkubukku.presentation.party.component.PartySkeletonCard
 import com.bukkubukku.presentation.party.component.PartySkeletonType
 import com.bukkubukku.resources.Res
@@ -129,7 +129,7 @@ private fun PartyListScreen(
         } else if (uiState.parties.isEmpty()) {
             item {
                 // 피그마: "참여 중인 파티" 아래 80 (라벨 아래 여백 8 + 72)
-                PartyEmptyState(modifier = Modifier.padding(top = 72.dp))
+                PartyListEmptyContent(modifier = Modifier.padding(top = 72.dp))
             }
         } else {
             items(

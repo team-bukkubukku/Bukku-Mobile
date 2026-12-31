@@ -2,9 +2,9 @@ package com.bukkubukku.presentation.party.component
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -17,20 +17,18 @@ import androidx.compose.ui.draw.innerShadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.shadow.Shadow
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import com.bukkubukku.core.designsystem.component.BukkuText
 import com.bukkubukku.core.designsystem.theme.BukkuTheme
 import com.bukkubukku.resources.Res
+import com.bukkubukku.resources.ic_party_sparkle_36
 import com.bukkubukku.resources.ic_party_users_36
-import com.bukkubukku.resources.party_list_empty_caption
-import com.bukkubukku.resources.party_list_empty_title
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
 
-// 빈 목록 아이콘 원에서만 쓰는 값이라 테마 토큰 대신 파일 안에 둠
+// 피그마 orb/users(J02), orb/sparkle(J04, J04-1): 아이콘만 다르고 모양은 같음
+// 이 원에서만 쓰는 값이라 테마 토큰 대신 파일 안에 둠
 private val OrbSize = 84.dp
 private val HaloSize = 124.dp
 private val HaloBrushColors = listOf(Color(0x2E3A9BEA), Color(0x003A9BEA))
@@ -54,33 +52,8 @@ private val OrbInnerShadow = Shadow(
 )
 
 @Composable
-fun PartyEmptyState(
-    modifier: Modifier = Modifier,
-) {
-    Column(
-        modifier = modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        UsersOrb()
-        BukkuText(
-            text = stringResource(Res.string.party_list_empty_title),
-            modifier = Modifier.padding(top = 16.dp),
-            style = BukkuTheme.typography.titlePage,
-            color = BukkuTheme.colors.textPrimary,
-            textAlign = TextAlign.Center,
-        )
-        BukkuText(
-            text = stringResource(Res.string.party_list_empty_caption),
-            modifier = Modifier.padding(top = 14.dp),
-            style = BukkuTheme.typography.textBody,
-            color = BukkuTheme.colors.textSecondary,
-            textAlign = TextAlign.Center,
-        )
-    }
-}
-
-@Composable
-private fun UsersOrb(
+fun PartyIconOrb(
+    icon: DrawableResource,
     modifier: Modifier = Modifier,
 ) {
     Box(
@@ -110,24 +83,26 @@ private fun UsersOrb(
                 .size(width = 52.dp, height = 30.dp)
                 .drawBehind { drawOval(OrbGlossBrush) },
         )
-        // 아이콘 파일 색(#3A9BEA)이 피그마 값이라 tint 없이 그대로 사용
+        // 아이콘 파일 색이 피그마 값이라 tint 없이 그대로 사용
         Image(
-            painter = painterResource(Res.drawable.ic_party_users_36),
+            painter = painterResource(icon),
             contentDescription = null,
         )
     }
 }
 
-@Preview(showBackground = true, widthDp = 412)
+@Preview(showBackground = true)
 @Composable
-private fun PartyEmptyStatePreview() {
+private fun PartyIconOrbPreview() {
     BukkuTheme {
-        Box(
+        Row(
             modifier = Modifier
                 .background(BukkuTheme.colors.gradientScreen)
-                .padding(vertical = 40.dp, horizontal = 20.dp),
+                .padding(40.dp),
+            horizontalArrangement = Arrangement.spacedBy(60.dp),
         ) {
-            PartyEmptyState()
+            PartyIconOrb(icon = Res.drawable.ic_party_users_36)
+            PartyIconOrb(icon = Res.drawable.ic_party_sparkle_36)
         }
     }
 }
