@@ -29,7 +29,6 @@ import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.draw.innerShadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
@@ -45,18 +44,9 @@ private const val LAST_STEP_HOLD_MILLIS = 500L
 private const val STEP_ANIMATION_MILLIS = 360
 private const val RESET_ANIMATION_MILLIS = 200
 
-// 스켈레톤 카드에서만 쓰는 값이라 테마 토큰 대신 파일 안에 둠
 private val CardShape = RoundedCornerShape(24.dp)
-private val CardDropShadow = Shadow(
-    radius = 26.dp,
-    color = Color(0x1F2B4A66),
-    offset = DpOffset(0.dp, 8.dp),
-)
-private val CardInnerShadow = Shadow(
-    radius = 0.dp,
-    color = Color(0xFFFFFFFF),
-    offset = DpOffset(0.dp, 1.dp),
-)
+
+// 스켈레톤 막대와 커서에서만 쓰는 색이라 테마 토큰 대신 파일 안에 둠
 private val SkeletonBrush = Brush.horizontalGradient(
     0f to Color(0xFFE5EDF5),
     0.5f to Color(0xFFF5F7FC),
@@ -154,14 +144,15 @@ fun PartySkeletonCard(
         targetValue = if (step == LAST_STEP) 0f else 1f,
         animationSpec = tween(duration, easing = LinearEasing),
     )
+    val shadow = BukkuTheme.shadows.shadowCard
 
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(type.height)
-            .dropShadow(CardShape, CardDropShadow)
+            .dropShadow(CardShape, shadow.drop)
             .background(BukkuTheme.colors.bgWindow, CardShape)
-            .innerShadow(CardShape, CardInnerShadow),
+            .innerShadow(CardShape, shadow.inner),
     ) {
         SkeletonBar(
             width = 128.dp * dateProgress,
