@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarHost
@@ -30,7 +31,7 @@ import org.jetbrains.compose.resources.painterResource
 
 private val ToastAnchorSpacing = 16.dp
 private val CheckToastShape = RoundedCornerShape(16.dp)
-private val PlainToastShape = RoundedCornerShape(20.dp)
+private val PlainToastShape = CircleShape
 
 @Composable
 fun BukkuToastHost(

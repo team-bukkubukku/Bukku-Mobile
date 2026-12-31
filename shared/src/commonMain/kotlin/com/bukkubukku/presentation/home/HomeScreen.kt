@@ -7,11 +7,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.bukkubukku.core.designsystem.theme.BukkuTheme
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
-// TODO: 파티 홈 담당자가 Contract, ViewModel과 함께 교체
+// TODO: 파티 홈 담당자가 Contract와 함께 교체
 @Composable
 fun HomeRoute(
     modifier: Modifier = Modifier,
+    viewModel: HomeViewModel = metroViewModel(),
 ) {
     Box(
         modifier = modifier.fillMaxSize(),
