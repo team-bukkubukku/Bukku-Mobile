@@ -10,15 +10,15 @@ import androidx.navigation.compose.composable
 import com.bukkubukku.presentation.dressroom.FriendDressroomRoute
 import com.bukkubukku.presentation.main.BottomBarScaffold
 import com.bukkubukku.presentation.main.navigation.MainTab
-import com.bukkubukku.presentation.main.navigation.Route
+import com.bukkubukku.presentation.main.navigation.PartyRoute
 import kotlinx.serialization.Serializable
 
 // 05-01 친구 드레스룸 (하단 바)
 @Serializable
-data object FriendDressroom : Route
+data class FriendDressroom(override val partyId: Long) : PartyRoute
 
-fun NavController.navigateToFriendDressroom(navOptions: NavOptions? = null) {
-    navigate(FriendDressroom, navOptions)
+fun NavController.navigateToFriendDressroom(partyId: Long, navOptions: NavOptions? = null) {
+    navigate(FriendDressroom(partyId), navOptions)
 }
 
 fun NavGraphBuilder.friendDressroomNavGraph(

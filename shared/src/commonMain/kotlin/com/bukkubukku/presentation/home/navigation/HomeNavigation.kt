@@ -10,15 +10,15 @@ import androidx.navigation.compose.composable
 import com.bukkubukku.presentation.home.HomeRoute
 import com.bukkubukku.presentation.main.BottomBarScaffold
 import com.bukkubukku.presentation.main.navigation.MainTab
-import com.bukkubukku.presentation.main.navigation.Route
+import com.bukkubukku.presentation.main.navigation.PartyRoute
 import kotlinx.serialization.Serializable
 
 // 03-01 파티 홈 (하단 탭)
 @Serializable
-data object Home : Route
+data class Home(override val partyId: Long) : PartyRoute
 
-fun NavController.navigateToHome(navOptions: NavOptions? = null) {
-    navigate(Home, navOptions)
+fun NavController.navigateToHome(partyId: Long, navOptions: NavOptions? = null) {
+    navigate(Home(partyId), navOptions)
 }
 
 fun NavGraphBuilder.homeNavGraph(

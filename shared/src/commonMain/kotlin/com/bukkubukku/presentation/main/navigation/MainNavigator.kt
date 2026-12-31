@@ -6,9 +6,12 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navOptions
+import androidx.savedstate.read
+import com.bukkubukku.presentation.dressroom.navigation.navigateToMyDressroom
 import com.bukkubukku.presentation.home.navigation.navigateToHome
 import com.bukkubukku.presentation.intro.navigation.Intro
 import com.bukkubukku.presentation.party.navigation.PartyList
+import com.bukkubukku.presentation.party.navigation.navigateToPartyList
 
 class MainNavigator(
     val navController: NavHostController,
@@ -32,16 +35,11 @@ class MainNavigator(
      * @param tab 이동할 탭
      */
     fun navigateToTab(tab: MainTab) {
-        if (navController.currentDestination?.hasRoute(tab.route::class) == true) return
+        if (navController.currentDestination?.hasRoute(tab.routeClass) == true) return
+        val partyId = currentPartyId() ?: return
         navigateWith(ScreenTransition.TAB_FADE) {
-            val returnedToTab = navController.popBackStack(tab.route::class, inclusive = false)
-            if (!returnedToTab) {
-                navController.navigate(tab.route) {
-                    popUpTo<PartyList> { saveState = true }
-                    launchSingleTop = true
-                    restoreState = true
-                }
-            }
+            val returnedToTab = navController.popBackStack(tab.routeClass, inclusive = false)
+            if (!returnedToTab) navigateToTabScreen(tab, partyId)
         }
     }
 
@@ -50,10 +48,12 @@ class MainNavigator(
      *
      * 이전 파티에서 보던 탭 상태는 초기화
      * 파티 목록에서 파티를 선택했을 때 사용
+     *
+     * @param partyId 들어갈 파티의 id
      */
-    fun enterParty() {
+    fun enterParty(partyId: Long) {
         clearTabStates()
-        navController.navigateToHome(navOptions { popUpTo<PartyList>() })
+        navController.navigateToHome(partyId, navOptions { popUpTo<PartyList>() })
     }
 
     /**
@@ -88,9 +88,25 @@ class MainNavigator(
         }
     }
 
+    private fun navigateToTabScreen(tab: MainTab, partyId: Long) {
+        val tabNavOptions = navOptions {
+            popUpTo<PartyList> { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+        when (tab) {
+            MainTab.PARTY_LIST -> navController.navigateToPartyList(tabNavOptions)
+            MainTab.HOME -> navController.navigateToHome(partyId, tabNavOptions)
+            MainTab.MY_DRESSROOM -> navController.navigateToMyDressroom(partyId, tabNavOptions)
+        }
+    }
+
+    private fun currentPartyId(): Long? =
+        navController.currentBackStackEntry?.arguments?.read { getLongOrNull(PartyRoute::partyId.name) }
+
     private fun clearTabStates() {
         val tabsInParty = MainTab.entries - MainTab.PARTY_LIST
-        tabsInParty.forEach { tab -> navController.clearBackStack(tab.route::class) }
+        tabsInParty.forEach { tab -> navController.clearBackStack(tab.routeClass) }
     }
 
     private inline fun navigateWith(transition: ScreenTransition, navigate: () -> Unit) {
