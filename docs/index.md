@@ -2,11 +2,13 @@
 
 | Working on | Read |
 | --- | --- |
-| New screen, ViewModel, UiState, UiEffect, navigation | [screen](screen.md) |
-| API, DTO, error handling | [network](network.md) |
-| List paging, infinite scroll | [network](network.md#cursor-paging) |
-| Composable, naming, design tokens, Figma values, Preview | [compose](compose.md) |
-| Strings, fonts, images (`Res`) | [compose](compose.md#resources) |
+| New screen, ViewModel, UiState, UiEffect | [screen](ui/screen.md) |
+| Route, moving between screens, bottom bar, transitions | [navigation](ui/navigation.md) |
+| API, DTO, error handling | [api](network/api.md) |
+| List paging, infinite scroll, search | [paging](network/paging.md) |
+| Image upload | [image-upload](network/image-upload.md) |
+| Composable, naming, design tokens, Figma values, Preview | [compose](ui/compose.md) |
+| Strings, fonts, images (`Res`) | [compose](ui/compose.md#resources) |
 | Injecting a class, ViewModel, platform object | [DI](#di-metro) |
 
 ## Modules
@@ -45,8 +47,16 @@ shared/src
 │       │   └── repository/     # XxxRepository, XxxRepositoryImpl (서버 API 전에는 더미 데이터)
 │       ├── di/                 # Metro AppGraph, ViewModel 팩토리, @Provides 모음 (NetworkProviders, ApiProviders)
 │       └── presentation/
-│           ├── main/           # MainScreen, MainBottomBar, navigation/
-│           └── <screen>/
+│           ├── main/           # MainScreen, MainBottomBar, BottomBarScaffold, navigation/
+│           ├── intro/          # 00-01 앱 시작 (시작 화면)
+│           ├── login/          # 00-02 소셜 로그인
+│           ├── party/          # 01-01 파티 목록
+│           ├── profile/        # 02-03 얼굴 사진 선택
+│           ├── home/           # 03-01 파티 홈
+│           ├── dressup/        # 04-01 친구 꾸미기
+│           ├── dressroom/      # 05-01 친구 드레스룸, 05-02 내 드레스룸
+│           ├── setting/        # 07-01 설정
+│           └── <screen>/       # 패키지 안 구조
 │               ├── component/  # 이 화면에서만 쓰는 컴포넌트
 │               ├── model/      # 이 화면에서만 쓰는 UI 모델
 │               ├── navigation/ # XxxNavigation.kt (Route, navigateToXxx, xxxNavGraph)
@@ -69,6 +79,7 @@ Metro checks bindings at compile time, so a missing binding fails the build inst
 | One instance for the whole app | Add `@SingleIn(AppScope::class)` |
 | Bind an implementation to its interface | `@ContributesBinding(AppScope::class)` on the implementation |
 | ViewModel | `@Inject @ViewModelKey @ContributesIntoMap(AppScope::class)`, get it with `metroViewModel()` |
+| ViewModel that reads route arguments (`partyId`) | Same, but `@ContributesIntoMap(ViewModelScope::class)` and `savedStateHandle: SavedStateHandle` in the constructor ([navigation](ui/navigation.md#route)) |
 | Object you cannot annotate (library type) | `@Provides` function in a `@BindingContainer @ContributesTo(AppScope::class) object` in `di/` (see `NetworkProviders`) |
 | Different per platform | `@Provides` in `AndroidAppGraph` (`androidMain`) and `IosAppGraph` (`iosMain`). For Android `Context`, add `@Provides context: Context` to `AndroidAppGraph.Factory.create` and pass `applicationContext`. Metro matches the exact type, so an `Application` parameter does not provide `Context` |
 | Debug-only behavior | Inject `AppEnvironment` and check `isDebug` |
@@ -88,4 +99,5 @@ Without `base.url` the build fails. A new git worktree has no `local.properties`
 
 - Headings and tables in English. Korean only in code comments.
 - One topic in one doc. Only rules the team agreed on.
+- Put a new doc in its folder (`ui/` for screens, `network/` for the server) and add a row to the table at the top.
 - Change a rule → update the doc in the same PR.

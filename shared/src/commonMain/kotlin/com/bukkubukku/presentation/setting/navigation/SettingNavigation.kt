@@ -1,29 +1,30 @@
-package com.bukkubukku.presentation.minihome.navigation
+package com.bukkubukku.presentation.setting.navigation
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
-import androidx.navigation.NavOptions
+import androidx.navigation.NavOptionsBuilder
 import androidx.navigation.compose.composable
 import com.bukkubukku.presentation.main.navigation.Route
-import com.bukkubukku.presentation.minihome.MiniHomeRoute
+import com.bukkubukku.presentation.main.navigation.navigateSingleTop
+import com.bukkubukku.presentation.setting.SettingRoute
 import kotlinx.serialization.Serializable
 
-// C06 내 드레스룸 (하단 탭)
+// 07-01 설정
 @Serializable
-data object MyMiniHome : Route
+data object Setting : Route
 
-fun NavController.navigateToMyMiniHome(navOptions: NavOptions? = null) {
-    navigate(MyMiniHome, navOptions)
+fun NavController.navigateToSetting(builder: NavOptionsBuilder.() -> Unit = {}) {
+    navigateSingleTop(Setting, builder)
 }
 
-fun NavGraphBuilder.myMiniHomeNavGraph(
+fun NavGraphBuilder.settingNavGraph(
     paddingValues: PaddingValues,
 ) {
-    composable<MyMiniHome> {
-        MiniHomeRoute(
+    composable<Setting> {
+        SettingRoute(
             modifier = Modifier.padding(paddingValues),
         )
     }
