@@ -5,9 +5,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
-import androidx.navigation.NavOptions
+import androidx.navigation.NavOptionsBuilder
 import androidx.navigation.compose.composable
 import com.bukkubukku.presentation.main.navigation.Route
+import com.bukkubukku.presentation.main.navigation.navigateSingleTop
 import com.bukkubukku.presentation.setting.SettingRoute
 import kotlinx.serialization.Serializable
 
@@ -15,8 +16,8 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object Setting : Route
 
-fun NavController.navigateToSetting(navOptions: NavOptions? = null) {
-    navigate(Setting, navOptions)
+fun NavController.navigateToSetting(builder: NavOptionsBuilder.() -> Unit = {}) {
+    navigateSingleTop(Setting, builder)
 }
 
 fun NavGraphBuilder.settingNavGraph(

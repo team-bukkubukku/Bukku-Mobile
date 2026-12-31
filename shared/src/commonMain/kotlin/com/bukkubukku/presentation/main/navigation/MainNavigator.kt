@@ -4,8 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
+import androidx.navigation.NavOptionsBuilder
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navOptions
 import androidx.savedstate.read
 import com.bukkubukku.presentation.dressroom.navigation.navigateToMyDressroom
 import com.bukkubukku.presentation.home.navigation.navigateToHome
@@ -53,7 +53,7 @@ class MainNavigator(
      */
     fun enterParty(partyId: Long) {
         clearTabStates()
-        navController.navigateToHome(partyId, navOptions { popUpTo<PartyList>() })
+        navController.navigateToHome(partyId) { popUpTo<PartyList>() }
     }
 
     /**
@@ -89,9 +89,8 @@ class MainNavigator(
     }
 
     private fun navigateToTabScreen(tab: MainTab, partyId: Long) {
-        val tabNavOptions = navOptions {
+        val tabNavOptions: NavOptionsBuilder.() -> Unit = {
             popUpTo<PartyList> { saveState = true }
-            launchSingleTop = true
             restoreState = true
         }
         when (tab) {
