@@ -29,8 +29,8 @@ fun NavGraphBuilder.xxxNavGraph(
 @Serializable
 data class Detail(val id: Long) : Route
 
-fun NavController.navigateToDetail(id: Long) {
-    navigateSingleTop(Detail(id))
+fun NavController.navigateToDetail(id: Long, builder: NavOptionsBuilder.() -> Unit = {}) {
+    navigateSingleTop(Detail(id), builder)
 }
 
 fun NavGraphBuilder.detailNavGraph(
@@ -126,7 +126,7 @@ Transitions are set once in `MainNavHost` (`ScreenTransition.kt`). Don't pass `e
 | Bottom tab | `navigator.navigateToTab(tab)` | Dissolve, 150ms. Only the screen on top fades |
 | After intro, login, signup, logout, account deletion | `navigator.navigateAndClearStack(Xxx)`, removes every screen from the back stack | Dissolve, 300ms |
 
-With `navigateSingleTop`, opening a screen from itself with another id (one detail to another) keeps showing the old one. Pass `{ launchSingleTop = false }` for that move.
+With `navigateSingleTop`, opening a screen from itself with another id (one detail to another) keeps showing the old one. Pass `{ launchSingleTop = false }` for that move. No screen does this yet. With two of the same screen stacked, a double tap on `navigateUp<Xxx>()` closes both, so close that screen by its back stack entry instead.
 
 ## Don't / Do
 
