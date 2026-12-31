@@ -54,7 +54,8 @@ fun PostCard(
 - No `\n` inside a sentence. Keep it only between sentences that Figma puts on separate lines, and check the text in the 360 preview.
 - Letter spacing `-3%` is `(-0.03).em`. Line height `150%` is `1.5.em`, `20px` is `20.sp`.
 - Galmuri11 styles pass `fontLineGapEm` so the iOS line height matches.
-- Button: `dropShadow`, then `background`, then `innerShadow`.
+- Shadow order: `dropShadow`, then `background`, then `innerShadow`.
+- Shadow by place: `shadowCard` (card, sheet, quote), `shadowPanel` (app bar, setting row, panel), `shadowMenu` (popup menu), `shadowSmall` (checkbox, small button), `shadowDressUp` (dress-up screens). `BukkuButton`, `BukkuIconButton`, `BukkuToast` already have theirs. Figma shows only values for most of them, so check them in `Shadow.kt`.
 
 ## Common
 
