@@ -39,7 +39,7 @@ fun MainNavHost(
     ) {
         introNavGraph(
             paddingValues = paddingValues,
-            navigateToPartyList = { navigator.replaceCurrentScreen(PartyList) },
+            navigateToPartyList = { navigator.navigateAndClearStack(PartyList) },
         )
         loginNavGraph(paddingValues = paddingValues)
         partyListNavGraph(paddingValues = paddingValues)

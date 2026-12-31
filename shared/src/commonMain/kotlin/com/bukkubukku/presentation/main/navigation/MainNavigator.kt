@@ -44,42 +44,26 @@ class MainNavigator(
     }
 
     /**
-     * 파티 홈으로 들어가는 함수
+     * 파티 홈으로 이동하는 함수
      *
      * 이전 파티에서 보던 탭 상태는 초기화
      * 파티 목록에서 파티를 선택했을 때 사용
      *
      * @param partyId 들어갈 파티의 id
      */
-    fun enterParty(partyId: Long) {
+    fun navigateToParty(partyId: Long) {
         clearTabStates()
         navController.navigateToHome(partyId) { popUpTo<PartyList>() }
     }
 
     /**
-     * 현재 화면을 닫고 새 화면으로 바꾸는 함수
+     * 열려 있던 화면을 모두 닫고 새 화면으로 이동하는 함수
      *
-     * 스플래시처럼 뒤로 가기로 돌아오지 않는 화면에서 사용
-     *
-     * @param route 새로 보여줄 화면
-     */
-    fun replaceCurrentScreen(route: Route) {
-        val currentId = navController.currentDestination?.id ?: return
-        navigateWith(ScreenTransition.AUTO_FADE) {
-            navController.navigate(route) {
-                popUpTo(currentId) { inclusive = true }
-            }
-        }
-    }
-
-    /**
-     * 열려 있던 화면을 모두 닫고 새 화면으로 바꾸는 함수
-     *
-     * 로그인, 회원가입, 로그아웃, 계정 탈퇴를 마쳤을 때 사용
+     * 인트로, 로그인, 회원가입, 로그아웃, 계정 탈퇴를 마쳤을 때 사용
      *
      * @param route 새로 보여줄 화면
      */
-    fun replaceAllScreens(route: Route) {
+    fun navigateAndClearStack(route: Route) {
         navigateWith(ScreenTransition.AUTO_FADE) {
             clearTabStates()
             navController.navigate(route) {
