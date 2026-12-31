@@ -9,8 +9,8 @@ Each screen owns its route in `navigation/XxxNavigation.kt` (see `party/navigati
 @Serializable
 data object Xxx : Route
 
-fun NavController.navigateToXxx(navOptions: NavOptions? = null) {
-    navigate(Xxx, navOptions)
+fun NavController.navigateToXxx(builder: NavOptionsBuilder.() -> Unit = {}) {
+    navigateSingleTop(Xxx, builder)
 }
 
 fun NavGraphBuilder.xxxNavGraph(
@@ -30,7 +30,7 @@ fun NavGraphBuilder.xxxNavGraph(
 data class Detail(val id: Long) : Route
 
 fun NavController.navigateToDetail(id: Long) {
-    navigate(Detail(id))
+    navigateSingleTop(Detail(id))
 }
 
 fun NavGraphBuilder.detailNavGraph(
@@ -72,7 +72,7 @@ xxxNavGraph(
 )
 detailNavGraph(
     paddingValues = paddingValues,
-    navigateUp = navigator.navController::navigateUp,
+    navigateUp = { navigator.navigateUp<Detail>() },
 )
 ```
 
@@ -120,12 +120,13 @@ Transitions are set once in `MainNavHost` (`ScreenTransition.kt`). Don't pass `e
 
 | Move | Call | Transition |
 | --- | --- | --- |
-| Next screen | `navController.navigateToXxx()` | Push left, 280ms |
-| Back, close | `navController.navigateUp()`, system back | Push right, 280ms |
-| Enter a party | `navigator.enterParty(partyId)`, clears the tab states of the previous party | Push left, 280ms |
+| Next screen | `navController.navigateToXxx()`, built on `navigateSingleTop` so a double tap does not open it twice | Push left, 280ms |
+| Back, close | `navigator.navigateUp<Xxx>()` with the route of the screen that closes, system back | Push right, 280ms |
+| Enter a party | `navigator.navigateToParty(partyId)`, clears the tab states of the previous party | Push left, 280ms |
 | Bottom tab | `navigator.navigateToTab(tab)` | Dissolve, 150ms. Only the screen on top fades |
-| Automatic move (splash to login) | `navigator.replaceCurrentScreen(Xxx)`, removes the current screen from the back stack | Dissolve, 300ms |
-| Login, signup, logout, account deletion | `navigator.replaceAllScreens(Xxx)`, removes every screen from the back stack | Dissolve, 300ms |
+| After intro, login, signup, logout, account deletion | `navigator.navigateAndClearStack(Xxx)`, removes every screen from the back stack | Dissolve, 300ms |
+
+With `navigateSingleTop`, opening a screen from itself with another id (one detail to another) keeps showing the old one. Pass `{ launchSingleTop = false }` for that move.
 
 ## Don't / Do
 
@@ -133,4 +134,6 @@ Transitions are set once in `MainNavHost` (`ScreenTransition.kt`). Don't pass `e
 | --- | --- |
 | `navController` inside a Screen | `navigateToXxx` lambdas on the Route |
 | Route argument passed through `XxxRoute` to the ViewModel | `savedStateHandle.toRoute<Xxx>()` in the ViewModel |
+| `navigate(Xxx)` in `navigateToXxx` (a double tap opens two screens) | `navigateSingleTop(Xxx)` |
+| `navController.navigateUp()` (a double tap closes two screens or restarts the Android app) | `navigator.navigateUp<Xxx>()` |
 | `composable<Xxx> { }` written in `MainNavHost` | `xxxNavGraph()` in the screen's `navigation/` |
