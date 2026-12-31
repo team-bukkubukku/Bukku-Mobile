@@ -8,7 +8,7 @@
 | 2 | `presentation/<screen>/navigation/XxxNavigation.kt` | `@Serializable data object Xxx : Route` (with args: `data class Xxx(val id: Long) : Route`), `NavController.navigateToXxx()`, `NavGraphBuilder.xxxNavGraph()` |
 | 3 | `MainNavHost.kt` | One line: `xxxNavGraph(...)` ([navigation](navigation.md)) |
 | 4 | Route of the screen that opens it | `navigateToXxx: () -> Unit` parameter, connected in `MainNavHost` |
-| 5 | `XxxViewModel.kt` | `@Inject @ViewModelKey @ContributesIntoMap(AppScope::class)` on the class |
+| 5 | `XxxViewModel.kt` | `@Inject @ViewModelKey @ContributesIntoMap(AppScope::class)` on the class. When the route has args, `ViewModelScope::class` and `SavedStateHandle` ([navigation](navigation.md#route)) |
 
 | File | Holds |
 | --- | --- |
