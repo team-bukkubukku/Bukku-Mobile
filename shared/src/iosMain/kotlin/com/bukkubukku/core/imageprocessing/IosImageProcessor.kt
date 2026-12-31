@@ -17,8 +17,6 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
-import platform.CoreGraphics.CGImageGetHeight
-import platform.CoreGraphics.CGImageGetWidth
 import platform.CoreGraphics.CGImageRelease
 import platform.CoreVideo.CVPixelBufferRelease
 import platform.UIKit.UIImage
@@ -57,9 +55,7 @@ internal class IosImageProcessor(
         val input = decodeImage(uri)
         try {
             val handler = VNImageRequestHandler(input, emptyMap<Any?, Any>())
-            val outline = if (portrait) {
-                handler.headOutline(CGImageGetWidth(input).toInt(), CGImageGetHeight(input).toInt())
-            } else null
+            val outline = if (portrait) handler.headOutline(input) else null
             context.ensureActive()
             val buffer = handler.foreground(selection)
             val preview = try {

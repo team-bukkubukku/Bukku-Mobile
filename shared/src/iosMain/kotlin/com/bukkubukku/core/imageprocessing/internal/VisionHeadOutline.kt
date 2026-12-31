@@ -2,7 +2,23 @@ package com.bukkubukku.core.imageprocessing.internal
 
 import com.bukkubukku.core.imageprocessing.CutoutException
 import com.bukkubukku.core.imageprocessing.CutoutException.Reason
+import kotlin.math.abs
 import kotlin.math.hypot
+
+// 눈 사이 거리를 1로 정규화해 고개를 들거나 옆으로 돌린 후보만 재검사
+internal fun needsPoseConfirmation(left: MaskPoint, right: MaskPoint, nose: MaskPoint, mouth: MaskPoint): Boolean {
+    val dx = right.x - left.x
+    val dy = right.y - left.y
+    val scale = dx * dx + dy * dy
+    if (scale <= 0f || !scale.isFinite()) throw CutoutException(Reason.FACE_CONTOUR_UNAVAILABLE)
+    fun depth(p: MaskPoint) = ((p.y - left.y) * dx - (p.x - left.x) * dy) / scale
+    fun offset(p: MaskPoint) = ((p.x - left.x) * dx + (p.y - left.y) * dy) / scale - 0.5f
+
+    val raised = depth(nose) < 0.42f && depth(mouth) < 0.9f
+    val profile = abs(offset(nose)) > 0.35f ||
+        (abs(offset(mouth)) > 0.25f && abs(offset(mouth) - offset(nose)) > 0.16f)
+    return raised || profile
+}
 
 // 이마 없이 양쪽 관자놀이와 턱만 잇는 Vision 얼굴 윤곽 기준
 internal fun visionHeadOutline(
@@ -12,6 +28,8 @@ internal fun visionHeadOutline(
     imageWidth: Int,
     imageHeight: Int,
     joints: List<MaskPoint> = emptyList(),
+    yaw: Float = 0f,
+    pitch: Float = 0f,
     isForeground: (Int, Int) -> Boolean = { _, _ -> false },
 ): List<MaskPoint> {
     val dx = rightEye.x - leftEye.x
@@ -82,6 +100,16 @@ internal fun visionHeadOutline(
                 point(outer, depth),
                 point(0f, depth),
             )
+        }
+        // 숙인 얼굴 양옆이나 돌린 얼굴 뒤쪽은 목과 어깨가 머리카락처럼 이어지는 영역
+        val behind = yaw * direction < -18f
+        val bentForward = pitch > 15f && abs(yaw) > 20f
+        val widensBelowJaw = coverage(1.25f) - spread > 0.15f
+        if (bentForward && (bottom > 0.5f || widensBelowJaw)) {
+            return listOf(start, point(0.24f, 0.26f), point(0.04f, 0.32f), point(-0.06f, 0.38f))
+        }
+        if (behind && spread >= 0.15f && (bottom > 0.8f || widensBelowJaw)) {
+            return listOf(start, point(0.42f, 0.52f), point(0.14f, 0.48f), point(-0.04f, 0.42f))
         }
         // 어깨에서 갑자기 넓어지거나 턱 전에 끝나는 머리는 귀 높이까지만 보존
         if (temple >= 0.12f && (spread < 0.15f || bottom - spread > 0.25f && coverage(1.25f) < spread)) {

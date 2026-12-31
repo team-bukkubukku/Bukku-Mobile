@@ -22,6 +22,9 @@ import platform.CoreGraphics.CGContextFillRect
 import platform.CoreGraphics.CGContextRelease
 import platform.CoreGraphics.CGContextSetGrayFillColor
 import platform.CoreGraphics.CGImageAlphaInfo
+import platform.CoreGraphics.CGImageGetHeight
+import platform.CoreGraphics.CGImageGetWidth
+import platform.CoreGraphics.CGImageRef
 import platform.CoreGraphics.CGImageRelease
 import platform.CoreGraphics.CGRectMake
 import platform.CoreGraphics.CGSizeMake
@@ -41,6 +44,7 @@ import platform.Foundation.NSError
 import platform.Foundation.NSIndexSet
 import platform.Foundation.NSNumber
 import platform.Vision.VNDetectFaceLandmarksRequest
+import platform.Vision.VNDetectFaceRectanglesRequest
 import platform.Vision.VNDetectHumanHandPoseRequest
 import platform.Vision.VNErrorDomain
 import platform.Vision.VNErrorUnsupportedRequest
@@ -111,16 +115,25 @@ private fun VNImageRequestHandler.handJoints(width: Int, height: Int): List<Mask
     }
 }
 
-internal fun VNImageRequestHandler.headOutline(width: Int, height: Int): PortraitOutline {
-    val request = VNDetectFaceLandmarksRequest()
-    perform(request)
-    val faces = request.results.orEmpty()
+internal fun VNImageRequestHandler.headOutline(image: CGImageRef): PortraitOutline {
+    val width = CGImageGetWidth(image).toInt()
+    val height = CGImageGetHeight(image).toInt()
+    // 랜드마크만 요청하면 pitch가 누락되어 얼굴 위치와 각도를 먼저 검출
+    val rectangles = VNDetectFaceRectanglesRequest()
+    perform(rectangles)
+    val faces = rectangles.results.orEmpty()
     requireSingleFace(faces.size)
     val face = faces.single() as VNFaceObservation
-    fun degrees(value: NSNumber?) = ((value?.doubleValue ?: 0.0) * 180 / PI).toFloat()
-    checkPose(degrees(face.yaw), degrees(face.pitch), degrees(face.roll))
+    fun degrees(value: NSNumber): Float = (value.doubleValue * 180 / PI).toFloat()
+    val pitch = face.pitch ?: throw CutoutException(Reason.UNSUPPORTED_POSE)
+    val yaw = face.yaw?.let(::degrees) ?: 0f
+    checkPose(yaw, degrees(pitch), face.roll?.let(::degrees) ?: 0f)
 
-    val landmarks = face.landmarks ?: throw CutoutException(Reason.FACE_CONTOUR_UNAVAILABLE)
+    val request = VNDetectFaceLandmarksRequest()
+    request.inputFaceObservations = listOf(face)
+    perform(request)
+    val landmarks = (request.results?.singleOrNull() as? VNFaceObservation)?.landmarks
+        ?: throw CutoutException(Reason.FACE_CONTOUR_UNAVAILABLE)
     fun VNFaceLandmarkRegion2D?.points(): List<MaskPoint> {
         val size = CGSizeMake(width.toDouble(), height.toDouble())
         val buffer = this?.pointsInImageOfSize(size) ?: throw CutoutException(Reason.FACE_CONTOUR_UNAVAILABLE)
@@ -133,10 +146,18 @@ internal fun VNImageRequestHandler.headOutline(width: Int, height: Int): Portrai
         return MaskPoint(points.map { it.x }.average().toFloat(), points.map { it.y }.average().toFloat())
     }
     val (left, right) = listOf(landmarks.leftEye.center(), landmarks.rightEye.center()).sortedBy { it.x }
+    if (needsPoseConfirmation(left, right, landmarks.nose.center(), landmarks.outerLips.center())) {
+        // 같은 핸들러에서는 앞선 얼굴 각도를 재사용하므로 독립적으로 재검출
+        val independent = VNDetectFaceLandmarksRequest()
+        VNImageRequestHandler(image, emptyMap<Any?, Any>()).perform(independent)
+        val second = independent.results?.singleOrNull() as? VNFaceObservation
+            ?: throw CutoutException(Reason.UNSUPPORTED_POSE)
+        checkPose(second.yaw?.let(::degrees) ?: yaw, degrees(pitch), second.roll?.let(::degrees) ?: 0f)
+    }
     val contour = landmarks.faceContour.points()
     val joints = handJoints(width, height)
     return PortraitOutline { isForeground ->
-        visionHeadOutline(contour, left, right, width, height, joints, isForeground)
+        visionHeadOutline(contour, left, right, width, height, joints, yaw, degrees(pitch), isForeground)
     }
 }
 

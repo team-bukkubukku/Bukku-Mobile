@@ -1,6 +1,7 @@
 package com.bukkubukku.core.imageprocessing
 
 import com.bukkubukku.core.imageprocessing.internal.MaskPoint
+import com.bukkubukku.core.imageprocessing.internal.needsPoseConfirmation
 import com.bukkubukku.core.imageprocessing.internal.visionHeadOutline
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -65,6 +66,27 @@ class VisionHeadOutlineTest {
                 visionHeadOutline(points, left, if (points == contour) left else right, 285, 200)
             }
             assertEquals(CutoutException.Reason.FACE_CONTOUR_UNAVAILABLE, error.reason)
+        }
+    }
+
+    @Test
+    fun confirmsProfileAndRaisedChinInEyeCoordinates() {
+        fun confirm(nose: MaskPoint, mouth: MaskPoint) = needsPoseConfirmation(left, right, nose, mouth)
+        assertTrue(!confirm(MaskPoint(154f, 138f), MaskPoint(154f, 156f)))
+        assertTrue(confirm(MaskPoint(154f, 128f), MaskPoint(154f, 145f)))
+        assertTrue(confirm(MaskPoint(168f, 138f), MaskPoint(165f, 156f)))
+        assertTrue(!needsPoseConfirmation(
+            MaskPoint(0f, 0f), MaskPoint(40f, 30f), MaskPoint(2f, 39f), MaskPoint(-13f, 59f),
+        ))
+    }
+
+    @Test
+    fun limitsShouldersWhenLookingDownAndSideways() {
+        for (yaw in listOf(-28f, 28f)) {
+            val path = visionHeadOutline(contour, left, right, 285, 200, yaw = yaw, pitch = 20f) { _, _ -> true }
+            assertTrue(!path.includes(105f, 171f))
+            assertTrue(!path.includes(204f, 171f))
+            assertTrue(path.includes(155f, 172f))
         }
     }
 }
