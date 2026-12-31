@@ -16,7 +16,7 @@ fun NavController.navigateSingleTop(
     builder: NavOptionsBuilder.() -> Unit = {},
 ) {
     navigate(route) {
-        launchSingleTop = true
         builder()
+        launchSingleTop = true
     }
 }

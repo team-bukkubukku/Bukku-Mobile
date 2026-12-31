@@ -59,13 +59,13 @@ class MainNavigator(
     /**
      * 지정한 화면을 닫고 이전 화면으로 돌아가는 함수
      *
-     * 이미 닫힌 화면이면 아무 동작 없음
+     * 맨 위에 있는 화면이 아니면 아무 동작 없음
      * 뒤로, 닫기 버튼을 눌렀을 때나 저장을 마치고 화면을 닫을 때 사용
      *
      * @param T 닫을 화면의 Route
      */
     inline fun <reified T : Route> navigateUp() {
-        navController.popBackStack<T>(inclusive = true)
+        if (navController.currentDestination?.hasRoute<T>() == true) navController.popBackStack()
     }
 
     /**
