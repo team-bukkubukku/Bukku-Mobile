@@ -94,6 +94,7 @@ kotlin {
             implementation(libs.kotlin.test)
         }
         androidMain.dependencies {
+            implementation(libs.androidx.activity.compose)
             implementation(libs.ktor.client.okhttp)
             implementation(libs.mlkit.subject.segmentation)
             implementation(libs.mlkit.face.detection)
