@@ -17,6 +17,7 @@ import com.bukkubukku.presentation.party.navigation.PartyCreate
 import com.bukkubukku.presentation.party.navigation.PartyList
 import com.bukkubukku.presentation.party.navigation.navigateToPartyCreate
 import com.bukkubukku.presentation.party.navigation.partyCreateNavGraph
+import com.bukkubukku.presentation.party.navigation.partyInviteNavGraph
 import com.bukkubukku.presentation.party.navigation.partyListNavGraph
 import com.bukkubukku.presentation.profile.navigation.facePhotoSelectNavGraph
 import com.bukkubukku.presentation.setting.navigation.settingNavGraph
@@ -52,6 +53,10 @@ fun MainNavHost(
         partyCreateNavGraph(
             paddingValues = paddingValues,
             navigateUp = { navigator.navigateUp<PartyCreate>() },
+        )
+        partyInviteNavGraph(
+            paddingValues = paddingValues,
+            navigateToParty = navigator::navigateToParty,
         )
         facePhotoSelectNavGraph(paddingValues = paddingValues)
         homeNavGraph(
