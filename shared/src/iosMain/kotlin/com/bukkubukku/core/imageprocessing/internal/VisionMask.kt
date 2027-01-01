@@ -39,7 +39,6 @@ import platform.CoreVideo.CVPixelBufferUnlockBaseAddress
 import platform.CoreVideo.kCVPixelBufferLock_ReadOnly
 import platform.CoreVideo.kCVPixelFormatType_OneComponent8
 import platform.CoreVideo.kCVReturnSuccess
-import platform.Foundation.NSClassFromString
 import platform.Foundation.NSError
 import platform.Foundation.NSIndexSet
 import platform.Foundation.NSNumber
@@ -60,11 +59,8 @@ import platform.Vision.VNRecognizedPoint
 import platform.Vision.VNRequest
 import kotlin.math.PI
 
-// 클래스와 요청 버전이 지원돼도 추론 환경 생성에 실패할 수 있어 실제 요청으로 확인
+// Vision 추론 환경을 생성할 수 있는지 실제 요청으로 확인
 internal fun verifyVisionModel() {
-    if (NSClassFromString("VNGenerateForegroundInstanceMaskRequest") == null) {
-        throw CutoutException(Reason.MODEL_NOT_READY)
-    }
     val space = CGColorSpaceCreateDeviceRGB() ?: throw CutoutException(Reason.MODEL_NOT_READY)
     val context = try {
         CGBitmapContextCreate(null, 512u, 512u, 8u, 0u, space, CGImageAlphaInfo.kCGImageAlphaPremultipliedLast.value)
