@@ -22,4 +22,6 @@
 
     <!-- 드레스룸 -->
     <string name="dressroom_more">더보기</string>
+    <string name="dressroom_guestbook_placeholder">방명록을 남겨 주세요</string>
+    <string name="dressroom_guestbook_submit">등록</string>
 </resources>
