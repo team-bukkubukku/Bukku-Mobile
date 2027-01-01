@@ -170,7 +170,8 @@ private fun TextFieldState.deleteOverflow(maxLength: Int) {
     var overflow = text.graphemeLength() - maxLength
     if (overflow <= 0) return
 
-    val end = if (selection.max > 0) selection.max else text.length
+    val cursor = selection.max
+    val end = if (text.substring(cursor).graphemeLength() > maxLength) text.length else cursor
     var start = end
     while (overflow > 0 && start > 0) {
         start = (start - overflow).coerceAtLeast(0)
