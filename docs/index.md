@@ -6,6 +6,7 @@
 | Route, moving between screens, bottom bar, transitions | [navigation](ui/navigation.md) |
 | API, DTO, error handling | [api](network/api.md) |
 | List paging, infinite scroll, search | [paging](network/paging.md) |
+| System photo picker, portrait and clothing cutouts | [photo-picker](ui/photo-picker.md) |
 | Image upload | [image-upload](network/image-upload.md) |
 | Composable, naming, design tokens, Figma values, Preview | [compose](ui/compose.md) |
 | Strings, fonts, images (`Res`) | [compose](ui/compose.md#resources) |
