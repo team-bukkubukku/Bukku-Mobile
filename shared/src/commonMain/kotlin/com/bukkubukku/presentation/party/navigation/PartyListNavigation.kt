@@ -22,9 +22,11 @@ fun NavController.navigateToPartyList(builder: NavOptionsBuilder.() -> Unit = {}
 
 fun NavGraphBuilder.partyListNavGraph(
     paddingValues: PaddingValues,
+    navigateToPartyCreate: () -> Unit,
 ) {
     composable<PartyList> {
         PartyListRoute(
+            navigateToPartyCreate = navigateToPartyCreate,
             modifier = Modifier.padding(paddingValues),
         )
     }

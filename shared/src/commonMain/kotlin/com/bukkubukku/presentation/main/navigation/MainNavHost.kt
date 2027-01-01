@@ -13,7 +13,10 @@ import com.bukkubukku.presentation.dressup.navigation.dressUpNavGraph
 import com.bukkubukku.presentation.home.navigation.homeNavGraph
 import com.bukkubukku.presentation.intro.navigation.introNavGraph
 import com.bukkubukku.presentation.login.navigation.loginNavGraph
+import com.bukkubukku.presentation.party.navigation.PartyCreate
 import com.bukkubukku.presentation.party.navigation.PartyList
+import com.bukkubukku.presentation.party.navigation.navigateToPartyCreate
+import com.bukkubukku.presentation.party.navigation.partyCreateNavGraph
 import com.bukkubukku.presentation.party.navigation.partyListNavGraph
 import com.bukkubukku.presentation.profile.navigation.facePhotoSelectNavGraph
 import com.bukkubukku.presentation.setting.navigation.settingNavGraph
@@ -42,7 +45,14 @@ fun MainNavHost(
             navigateToPartyList = { navigator.navigateAndClearStack(PartyList) },
         )
         loginNavGraph(paddingValues = paddingValues)
-        partyListNavGraph(paddingValues = paddingValues)
+        partyListNavGraph(
+            paddingValues = paddingValues,
+            navigateToPartyCreate = { navigator.navController.navigateToPartyCreate() },
+        )
+        partyCreateNavGraph(
+            paddingValues = paddingValues,
+            navigateUp = { navigator.navigateUp<PartyCreate>() },
+        )
         facePhotoSelectNavGraph(paddingValues = paddingValues)
         homeNavGraph(
             paddingValues = paddingValues,
