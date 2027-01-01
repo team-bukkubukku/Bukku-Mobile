@@ -75,7 +75,7 @@ fun BukkuTextField(
                         color = if (isError) FieldErrorColor else FieldBorderColor,
                         shape = FieldShape,
                     )
-                    .padding(start = 16.dp, top = 8.dp, bottom = 8.dp),
+                    .padding(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(modifier = Modifier.weight(1f)) {
