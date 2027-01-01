@@ -25,4 +25,14 @@
     <string name="party_create_name_label">파티 이름</string>
     <string name="party_create_name_count">%1$d/%2$d</string>
     <string name="party_create_submit">파티 열기</string>
+
+    <!-- J04 초대 코드 공유 -->
+    <string name="party_invite_title">친구 부르기</string>
+    <string name="party_invite_heading">파티가 열렸어요</string>
+    <string name="party_invite_caption">친구가 이 코드를 입력하면 캐릭터가 파티에 나타나요</string>
+    <string name="party_invite_code_label">초대 코드</string>
+    <string name="party_invite_kakao_share">카카오톡으로 코드 보내기</string>
+    <string name="party_invite_copy">코드 복사</string>
+    <string name="party_invite_copied">코드를 복사했어요</string>
+    <string name="party_invite_enter">파티 입장</string>
 </resources>
