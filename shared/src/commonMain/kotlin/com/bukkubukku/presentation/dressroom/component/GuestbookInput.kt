@@ -76,7 +76,7 @@ fun GuestbookInput(
             SubmitButton(
                 onClick = {
                     state.deleteOverflow(MAX_GUESTBOOK_LENGTH)
-                    onSubmitClick()
+                    if (state.text.isNotBlank()) onSubmitClick()
                 },
                 enabled = state.text.isNotBlank(),
             )
