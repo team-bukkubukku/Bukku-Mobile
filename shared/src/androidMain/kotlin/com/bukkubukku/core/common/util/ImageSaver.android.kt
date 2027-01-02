@@ -18,8 +18,13 @@ internal actual fun rememberImageSaver(): ImageSaver {
         ImageSaver { image ->
             withContext(Dispatchers.IO) {
                 val file = File(cacheDirectory, "${UUID.randomUUID()}.png")
-                file.outputStream().use { output ->
-                    check(image.asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, output)) { "PNG encoding failed" }
+                try {
+                    file.outputStream().use { output ->
+                        check(image.asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, output)) { "PNG encoding failed" }
+                    }
+                } catch (e: Exception) {
+                    file.delete()
+                    throw e
                 }
                 Uri.fromFile(file).toString()
             }
