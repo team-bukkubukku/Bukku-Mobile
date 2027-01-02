@@ -19,4 +19,17 @@
     <!-- J02 내 파티 빈 목록 -->
     <string name="party_list_empty_title">아직 들어간 파티가 없어요</string>
     <string name="party_list_empty_caption">위에서 파티를 만들거나,\n받은 초대 코드로 참여해 보세요</string>
+
+    <!-- C02 옷 입히기 -->
+    <string name="dressup_category_top">상의</string>
+    <string name="dressup_category_bottom">하의</string>
+    <string name="dressup_category_outer">아우터</string>
+    <string name="dressup_category_shoes">신발</string>
+    <string name="dressup_reset">초기화</string>
+    <string name="dressup_closet_title">파티 옷장</string>
+    <string name="dressup_closet_add">옷 추가</string>
+    <string name="dressup_closet_submit">갈아입히기</string>
+    <string name="dressup_closet_empty_title">아직 옷장이 비어 있어요</string>
+    <string name="dressup_closet_empty_body">옷을 담으면 바로 입혀볼 수 있어요</string>
+    <string name="dressup_closet_empty_add">첫 옷 담기  +</string>
 </resources>
