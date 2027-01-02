@@ -22,7 +22,10 @@ import platform.PhotosUI.PHPickerFilter
 import platform.PhotosUI.PHPickerResult
 import platform.PhotosUI.PHPickerViewController
 import platform.PhotosUI.PHPickerViewControllerDelegateProtocol
+import platform.UIKit.UIAdaptivePresentationControllerDelegateProtocol
+import platform.UIKit.UIPresentationController
 import platform.UIKit.UIViewController
+import platform.UIKit.presentationController
 import platform.darwin.NSObject
 import platform.darwin.dispatch_async
 import platform.darwin.dispatch_get_main_queue
@@ -38,9 +41,9 @@ internal actual fun rememberSystemPhotoPicker(onResult: (PhotoInput) -> Unit): (
     return { delegate.present(controller) }
 }
 
-private class PhotoPickerDelegate(
+internal class PhotoPickerDelegate(
     private val onResult: (PhotoInput) -> Unit,
-) : NSObject(), PHPickerViewControllerDelegateProtocol {
+) : NSObject(), PHPickerViewControllerDelegateProtocol, UIAdaptivePresentationControllerDelegateProtocol {
     private var picker: PHPickerViewController? = null
     private var progress: NSProgress? = null
     private var disposed = false
@@ -50,19 +53,31 @@ private class PhotoPickerDelegate(
             onResult(PhotoInput.Unavailable)
             return
         }
+        controller.presentViewController(createPicker(), animated = true, completion = null)
+    }
+
+    internal fun createPicker(): PHPickerViewController {
         val configuration = PHPickerConfiguration().apply {
             selectionLimit = 1
             filter = PHPickerFilter.imagesFilter
         }
         val sheet = PHPickerViewController(configuration)
         sheet.delegate = this
+        sheet.presentationController?.delegate = this
         picker = sheet
-        controller.presentViewController(sheet, animated = true, completion = null)
+        return sheet
+    }
+
+    override fun presentationControllerDidDismiss(presentationController: UIPresentationController) {
+        if (presentationController.presentedViewController != picker) return
+        picker = null
+        onResult(PhotoInput.Cancelled)
     }
 
     override fun picker(picker: PHPickerViewController, didFinishPicking: List<*>) {
-        picker.dismissViewControllerAnimated(true, completion = null)
+        if (picker != this.picker) return
         this.picker = null
+        picker.dismissViewControllerAnimated(true, completion = null)
         val result = didFinishPicking.firstOrNull() as? PHPickerResult
         if (result == null) {
             onResult(PhotoInput.Cancelled)
@@ -84,6 +99,7 @@ private class PhotoPickerDelegate(
     fun dispose() {
         disposed = true
         progress?.cancel()
+        picker?.presentationController?.delegate = null
         picker?.delegate = null
         picker?.dismissViewControllerAnimated(false, completion = null)
         picker = null
