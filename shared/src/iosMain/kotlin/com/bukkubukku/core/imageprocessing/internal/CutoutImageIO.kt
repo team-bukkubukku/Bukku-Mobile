@@ -58,13 +58,17 @@ import platform.VideoToolbox.VTCreateCGImageFromCVPixelBuffer
 private const val MAX_EDGE = 1600
 private const val MAX_FILE_BYTES = 64L * 1024 * 1024
 
-internal fun decodeImage(uri: String): CGImageRef = memScoped {
-    val url = if (uri.startsWith("/")) NSURL.fileURLWithPath(uri) else NSURL.URLWithString(uri)
-    val path = url?.takeIf { it.isFileURL() }?.path ?: throw CutoutException(Reason.IMAGE_UNREADABLE)
+internal fun checkImageSize(path: String) {
     val attributes = NSFileManager.defaultManager.attributesOfItemAtPath(path, null)
     val bytes = (attributes?.get(NSFileSize) as? NSNumber)?.longLongValue
         ?: throw CutoutException(Reason.IMAGE_UNREADABLE)
     if (bytes > MAX_FILE_BYTES) throw CutoutException(Reason.IMAGE_TOO_LARGE)
+}
+
+internal fun decodeImage(uri: String): CGImageRef = memScoped {
+    val url = if (uri.startsWith("/")) NSURL.fileURLWithPath(uri) else NSURL.URLWithString(uri)
+    val path = url?.takeIf { it.isFileURL() }?.path ?: throw CutoutException(Reason.IMAGE_UNREADABLE)
+    checkImageSize(path)
     val source = CGImageSourceCreateWithURL(interpretCPointer<cnames.structs.__CFURL>(url.objcPtr()), null)
         ?: throw CutoutException(Reason.IMAGE_UNREADABLE)
     val options = CFDictionaryCreateMutable(null, 3, null, null)
