@@ -18,7 +18,7 @@ internal actual fun rememberSystemPhotoPicker(onResult: (PhotoInput) -> Unit): (
         } catch (_: ActivityNotFoundException) {
             onResult(PhotoInput.Unavailable)
         } catch (_: SecurityException) {
-            onResult(PhotoInput.Failure(CutoutException.Reason.IMAGE_UNREADABLE))
+            onResult(PhotoInput.Unavailable)
         }
     }
 }
