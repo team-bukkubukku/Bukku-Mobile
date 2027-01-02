@@ -1,4 +1,4 @@
-package com.bukkubukku.core.common.platform
+package com.bukkubukku.core.common.util
 
 import android.content.ClipData
 import android.content.ClipboardManager

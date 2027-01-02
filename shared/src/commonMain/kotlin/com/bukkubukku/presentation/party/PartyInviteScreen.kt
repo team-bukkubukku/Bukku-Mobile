@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.bukkubukku.core.common.platform.rememberCopyText
+import com.bukkubukku.core.common.util.rememberCopyText
 import com.bukkubukku.core.designsystem.component.BukkuButton
 import com.bukkubukku.core.designsystem.component.BukkuButtonType
 import com.bukkubukku.core.designsystem.component.BukkuText
@@ -66,8 +66,7 @@ fun PartyInviteRoute(
 
     PartyInviteScreen(
         uiState = uiState,
-        // TODO: 닫기(X)를 눌렀을 때 갈 곳은 기획 확인 후 연결
-        onCloseClick = {},
+        onCloseClick = viewModel::onEnterClick,
         onCopyClick = viewModel::onCopyClick,
         // TODO: 카카오톡 공유 방식(카카오 SDK, 폰 기본 공유창)이 정해지면 연결
         onShareClick = {},
@@ -95,25 +94,24 @@ private fun PartyInviteScreen(
             modifier = Modifier.padding(top = 18.dp),
             navigation = BukkuTopBarNavigation.Close,
         )
+        Spacer(modifier = Modifier.weight(0.8f))
         PartyIconOrb(
             icon = Res.drawable.ic_party_sparkle_36,
-            modifier = Modifier.padding(top = 140.dp),
         )
         BukkuText(
             text = stringResource(Res.string.party_invite_heading),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 20.dp, top = 18.dp, end = 20.dp),
+                .padding(start = 20.dp, top = 23.dp, end = 20.dp),
             style = BukkuTheme.typography.titlePage,
             color = BukkuTheme.colors.textPrimary,
             textAlign = TextAlign.Center,
         )
-        // 피그마: 제목 글자 칸이 44라 설명과 10 띄움
         BukkuText(
             text = stringResource(Res.string.party_invite_caption),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 20.dp, top = 10.dp, end = 20.dp),
+                .padding(start = 20.dp, top = 5.dp, end = 20.dp),
             style = BukkuTheme.typography.textBody,
             color = BukkuTheme.colors.textSecondary,
             textAlign = TextAlign.Center,
