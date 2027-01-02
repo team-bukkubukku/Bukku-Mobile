@@ -39,6 +39,7 @@ import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun PartyListRoute(
+    navigateToPartyCreate: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: PartyListViewModel = metroViewModel(),
 ) {
@@ -46,9 +47,9 @@ fun PartyListRoute(
 
     PartyListScreen(
         uiState = uiState,
-        // TODO: D01-1 설정, J03 파티 만들기, J05 코드 입력, C01 파티 홈 화면이 생기면 연결
+        // TODO: D01-1 설정, J05 코드 입력, C01 파티 홈 화면이 생기면 연결
         onSettingClick = {},
-        onCreateClick = {},
+        onCreateClick = navigateToPartyCreate,
         onJoinClick = {},
         onPartyClick = {},
         modifier = modifier,
@@ -190,3 +191,4 @@ private fun PartyListScreenLoadingPreview() {
         )
     }
 }
+
