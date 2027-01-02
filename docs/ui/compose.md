@@ -69,6 +69,8 @@ fun PostCard(
 | Toast | `MainScreen` draws it. In `XxxRoute`, get `LocalBukkuToastState.current` and, for a `ShowXxxToast` effect, call `show(message, type)`. It stays for 2 seconds, also when you navigate right after. A new toast replaces the one on screen. Showing the same toast again keeps it and restarts the 2 seconds |
 | Toast position | Put `Modifier.bukkuToastAnchor()` on the bottom button or sheet, before its `padding`. The toast shows 16dp above it. With several anchors it uses the highest one, with none the bottom of the screen. Don't use it in `ModalBottomSheet` or a dialog, the toast is drawn behind them |
 | Toast type | `BukkuToastType.Check` for Figma `toast_message` (check icon), `BukkuToastType.Plain` for Figma `toast` (text only). Use the one on the Figma screen |
+| Dress a character | `StickerCanvas(rememberStickerCanvasState(), Modifier.size(<character size + 24 dp on each side>)) { Sticker(key, size, initialPosition) { } }`. Clothes start at `initialPosition` and can be dragged up to 24 dp, but not outside the canvas. The size is fixed. The canvas is the saved area, so leave 24 dp around the character and put the background outside it. The sticker content uses `fillMaxSize()`. The first call is drawn at the bottom. Wrap stickers from a list in `key(item.key) { Sticker(...) }` |
+| Save the canvas as an image | `stickerState.capture()` from `rememberCoroutineScope()`. It gives `Result<String>`, the `file://` URI of a transparent PNG in the cache. Delete the file after upload |
 
 ### Not ported yet
 
@@ -81,10 +83,6 @@ From the Sopkathon Android app. Port the function first, then move the row up.
 | Input at the bottom of the scroll area | Add `scrollToEndOnFocus(scrollState)` before `verticalScroll(scrollState)`. Not when inputs are in the middle |
 | Character count, max length | `text.graphemeLength()`, not `length` (이모지를 1자로 셈) |
 | Crop an image | `ImageCropper(imageUri, aspectRatio, state = cropperState)` with `rememberImageCropperState()`. On the confirm button (enabled when `cropperState.isLoaded`), call `cropperState.crop()`. It gives a PNG `Uri` in the cache, so a cutout keeps its transparent background. Delete it after upload |
-| Move and resize stickers | `StickerCanvas(rememberStickerCanvasState(), Modifier.size(<character size>)) { Sticker(key, size, initialPosition) { } }`. The canvas is the capture area, so size it to the character and put the background outside it. The sticker content uses `fillMaxSize()`. The first call is drawn at the bottom |
-| Sticker selection | `onDeleteClick = { key -> }` adds the delete button on the selected sticker, `selectionAction = { key -> }` puts content under it (above it when there is no room in the canvas). Both are drawn outside the canvas and not captured, so don't clip the parent (`clipToBounds`, `verticalScroll`). Wrap stickers from a list in `key(item.key) { Sticker(...) }` |
-| Image in a sticker | `AsyncImage(model = ImageRequest.Builder(context).data(uri).size(Size.ORIGINAL).build(), ...)`. Coil loads only at the first size, so an enlarged sticker gets blurry without it |
-| Save the sticker canvas as an image | `stickerState.capture()` from `rememberCoroutineScope()`. It gives a transparent PNG `Uri` in the cache. Upload it with `PresignedUrlUploader.uploadPng`, then delete it |
 
 ## Resources
 
