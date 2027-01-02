@@ -69,6 +69,10 @@ fun PostCard(
 | Toast | `MainScreen` draws it. In `XxxRoute`, get `LocalBukkuToastState.current` and, for a `ShowXxxToast` effect, call `show(message, type)`. It stays for 2 seconds, also when you navigate right after. A new toast replaces the one on screen. Showing the same toast again keeps it and restarts the 2 seconds |
 | Toast position | Put `Modifier.bukkuToastAnchor()` on the bottom button or sheet, before its `padding`. The toast shows 16dp above it. With several anchors it uses the highest one, with none the bottom of the screen. Don't use it in `ModalBottomSheet` or a dialog, the toast is drawn behind them |
 | Toast type | `BukkuToastType.Check` for Figma `toast_message` (check icon), `BukkuToastType.Plain` for Figma `toast` (text only). Use the one on the Figma screen |
+| Dialog | Popup in Figma. In `XxxScreen`, `if (uiState.isXxxDialogVisible) BukkuDialog(icon, title, primaryText, onPrimaryClick, onDismissRequest)`. Leave out `body` when Figma has only a title, and `secondaryText` when there is one button |
+| Closing a dialog | Tapping outside and the Android back button call `onDismissRequest`, so it only closes the dialog. The left button does the same by default. When it does something else (`나가기` on FL3-1), pass `onSecondaryClick`. The iOS edge swipe does not close it |
+| Dialog icon | `Error` (red X), `Warning` (yellow !), `Check` (blue check), `Info` (blue i), `InfoRed` (red i, J05-1). Figma screens mix glossy and flat icons, so match the shape and color to one of these |
+| Dialog button | The right button is `BukkuButtonType.Primary`. `Danger` for delete, leave a party, and withdraw |
 
 ### Not ported yet
 
@@ -93,7 +97,7 @@ Files go in `shared/src/commonMain/composeResources/`. Access them through `Res`
 | Kind | Folder | Use |
 | --- | --- | --- |
 | String | `values/strings.xml` | `stringResource(Res.string.xxx)` |
-| Icon | `drawable/*.xml` | Vector XML. `painterResource(Res.drawable.xxx)`. `vectorResource()` only where an `ImageVector` is required. One file per shape: other sizes use the same file. Check the icon color in Figma and set it with `Icon(painter, contentDescription, tint = ...)`. Multi-color icons (`ic_login_google_18`, `ic_dressup_plus_40`, `ic_profilecreate_step_done_20`, `ic_setting_warning_40`) use `Image`, not `tint` |
+| Icon | `drawable/*.xml` | Vector XML. `painterResource(Res.drawable.xxx)`. `vectorResource()` only where an `ImageVector` is required. One file per shape: other sizes use the same file. Check the icon color in Figma and set it with `Icon(painter, contentDescription, tint = ...)`. Multi-color icons (`ic_login_google_18`, `ic_dressup_plus_40`, `ic_profilecreate_step_done_20`, `ic_setting_warning_40`, `ic_dialog_*_40`) use `Image`, not `tint` |
 | Bitmap icon | `drawable-xhdpi/`, `drawable-xxhdpi/`, `drawable-xxxhdpi/` | `*.webp` with the same name in each folder, exported from Figma at 2x, 3x and 4x. `painterResource(Res.drawable.xxx)` with `Modifier.size()`. The folder is picked by screen density, and on densities in between (2.625x) the file is drawn at its pixel size |
 | Bitmap image | `drawable/*.webp` | `painterResource(Res.drawable.xxx)` with `Modifier.size()`. Without a size it is drawn at its pixel size (`img_withdraw_memo.webp` is 208 px for 52 dp) |
 | Font | `font/` | `Font(Res.font.xxx)` (only inside a Composable, see `Type.kt`) |
