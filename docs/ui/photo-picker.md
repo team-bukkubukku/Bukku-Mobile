@@ -1,21 +1,67 @@
 # Photo picker
 
 Call `rememberPhotoPicker` in the Route and pass the returned action to the screen.
-Use one launcher per target. The ViewModel receives the result and owns a successful cutout.
+The picker delivers one input as soon as it is readable. The screen ViewModel chooses
+when to run the cutout and owns both the processing job and the current result.
 
 ```kotlin
-val selectFace = rememberPhotoPicker(PhotoTarget.Portrait, imageProcessor, viewModel::onPhotoResult)
-val selectClothing = rememberPhotoPicker(PhotoTarget.Clothing, imageProcessor, viewModel::onPhotoResult)
+val selectFace = rememberPhotoPicker(viewModel::onPhotoInput)
 ```
 
-| PhotoPickResult | Handling |
+| PhotoInput | Handling |
 | --- | --- |
-| Success | Keep the new cutout. Call `ImageProcessor.discard(previous)` when replacing an old one. |
-| Cancelled | Keep the current selection. |
+| Selected | Start processing the URI. Release the input when processing ends, including failure or cancellation. |
+| Cancelled | Keep the current selection. This includes dismissing the iOS sheet by swiping down. |
 | Unavailable | The system picker could not open. Offer a retry. |
-| Failure | Handle the `CutoutException.Reason` from reading the image or running the model. |
+| Failure | Report the input error using `reason`. Keep the previous result. |
 
-- Keep the Route in composition while picking and processing. Repeated taps on the same launcher are ignored until it finishes.
-- Android uses the temporary URI grant from `PickVisualMedia`. iOS copies the item provider's file before its callback returns and deletes the copy after processing. Neither path requests full photo library access.
-- Clothing uses the entire foreground. Portrait editing uses the original and mask in `PortraitCutout`.
-- Keep the resulting files through editing and upload. Discard them when finished or when abandoning the edit.
+## ViewModel example
+
+Use `processPortrait` for a face or `processClothing` for the entire foreground of a clothing photo.
+Disable the pick button while processing. The launcher itself only blocks repeated taps until it delivers an input.
+
+```kotlin
+private var photoJob: Job? = null
+
+fun onPhotoInput(input: PhotoInput) {
+    when (input) {
+        PhotoInput.Cancelled -> return
+        PhotoInput.Unavailable -> showPickerUnavailable()
+        is PhotoInput.Failure -> showPhotoError(input.reason)
+        is PhotoInput.Selected -> processPhoto(input)
+    }
+}
+
+private fun processPhoto(photo: PhotoInput.Selected) {
+    if (photoJob?.isCompleted == false) {
+        photo.release()
+        return
+    }
+    photoJob = viewModelScope.launch(start = CoroutineStart.UNDISPATCHED) {
+        try {
+            ensureActive()
+            _uiState.update { it.copy(isProcessing = true) }
+            val next = imageProcessor.processPortrait(photo.uri)
+            val previous = _uiState.value.cutout
+            _uiState.update { it.copy(cutout = next) }
+            if (previous != null) {
+                withContext(NonCancellable) { imageProcessor.discard(previous) }
+            }
+        } catch (error: CutoutException) {
+            showPhotoError(error.reason)
+        } finally {
+            photo.release()
+            _uiState.update { it.copy(isProcessing = false) }
+        }
+    }
+}
+
+fun onCancelClick() {
+    photoJob?.cancel()
+}
+```
+
+- Keep the Route in composition until the picker returns. Android uses a temporary URI grant. iOS copies the item provider's file before its callback returns. Neither platform requests full library access.
+- Start the job undispatched so its cleanup runs even if the scope is already cancelled. Release a rejected input immediately. Do not retain the input URI after release.
+- Keep the previous cutout if a new selection is cancelled or fails. Discard the previous result only after successfully replacing it.
+- Keep the result files through editing and upload, including the original and mask in `PortraitCutout`. Call `ImageProcessor.discard` when finished or when abandoning the edit.
