@@ -7,9 +7,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -75,7 +77,7 @@ fun BukkuTextField(
                         color = if (isError) FieldErrorColor else FieldBorderColor,
                         shape = FieldShape,
                     )
-                    .padding(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 8.dp),
+                    .padding(start = 16.dp, top = 8.dp, bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(modifier = Modifier.weight(1f)) {
@@ -99,6 +101,9 @@ fun BukkuTextField(
                             color = BukkuTheme.colors.textSecondary,
                         )
                     }
+
+                    // 오른쪽에 아무것도 없을 때도 왼쪽처럼 16 띄워서 글자가 테두리에 붙지 않게 함
+                    else -> Spacer(modifier = Modifier.width(16.dp))
                 }
             }
         },
